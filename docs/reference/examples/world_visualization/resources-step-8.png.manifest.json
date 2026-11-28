@@ -1,0 +1,37 @@
+{
+  "animation_config": null,
+  "created_at_utc": "2026-11-28T18:02:36.476962Z",
+  "files": {
+    "resources-step-8.png": "ce12598f06795cd2436c3c45ef98df554bf49346516b40c552ffcae7975e37bd"
+  },
+  "gif_encoder_version": null,
+  "playback": null,
+  "renderer_version": "3.11.1",
+  "root_run_id": "f9a810d9-9053-4311-804a-c701ecabe3fe",
+  "snapshot_step_intervals": [],
+  "source_config_hash": "178fd8d035490cc595ce0bd09a59f382efc6356bc1c702db2a1de75dcf350785",
+  "source_experiment_id": null,
+  "source_run_id": "f9a810d9-9053-4311-804a-c701ecabe3fe",
+  "source_run_status": "completed",
+  "source_snapshot_hashes": {
+    "8": "9b27f1625abc694c702c56fccf1bdab1abece7e7b2707b811b01bd90b5d8cd8c"
+  },
+  "source_snapshot_steps": [
+    8
+  ],
+  "visualization_config": {
+    "dpi": 100,
+    "figure_height": 5,
+    "figure_width": 8,
+    "highlighted_lineage_ids": [
+      0,
+      3
+    ],
+    "mode": "resources",
+    "show_agents": true,
+    "show_axes": true,
+    "show_colorbar": true
+  },
+  "visualization_id": "e8726756-1aef-4d94-8b4b-ec123782c768",
+  "visualization_schema_version": 1
+}
