@@ -11,6 +11,8 @@ from .world import render_world
 if TYPE_CHECKING:
     from evolucio.host.dto import SimulationSnapshotDTO
 
+    from .timeline import PopulationTimeline
+
 MAX_GIF_FRAMES = 200
 MAX_GIF_PIXELS = 40_000_000
 
@@ -49,6 +51,7 @@ def save_world_animation(
     config: WorldVisualizationConfig,
     metadata: WorldMetadata,
     animation: AnimationConfig,
+    timeline: "PopulationTimeline | None" = None,
 ) -> None:
     """Encode uniform playback, keeping only bounded indexed-color frames."""
     try:
@@ -77,6 +80,8 @@ def save_world_animation(
                 raise ValueError("animation exceeds max_frames")
             figure = render_world(snapshot, config=config, metadata=metadata)
             try:
+                if timeline is not None:
+                    timeline.draw(figure, snapshot)
                 canvas = figure.canvas
                 assert isinstance(canvas, FigureCanvasAgg)
                 width, height = canvas.get_width_height()

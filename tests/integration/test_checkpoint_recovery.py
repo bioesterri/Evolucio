@@ -1,5 +1,6 @@
 """Recovery preserves complete scientific trajectories and independent lifecycle records."""
 
+import json
 from dataclasses import fields
 from pathlib import Path
 
@@ -30,6 +31,8 @@ from evolucio.recovery.runner import resume
 from evolucio.runtime.recorded_run import RecordedRunResult, run_recorded_simulation
 from evolucio.runtime.stop_control import StopController
 from evolucio.runtime.types import HostChunkBatch, RunPlan
+from evolucio.visualization.reports import export_report
+from evolucio.visualization.temporal import TemporalVisualizationConfig
 from tests.regression.helpers import assert_pytree_equivalent
 from tests.zarr_helpers import checkpoint_host_config, checkpoint_scenario
 
@@ -110,6 +113,23 @@ def test_complete_trajectory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     recovered_data = validated(open_run(result.run_dir))
     prefix_data = validated(open_run(interrupted.run_dir))
     assert analyze_lineages(recovered_data).source_run_id == interrupted.manifest.run_id
+    for recorded, name, expected_end in (
+        (interrupted, "partial-visualization", 40),
+        (result, "recovered-visualization", 100),
+    ):
+        visual = export_report(
+            recorded.run_dir,
+            "summary",
+            output=tmp_path / name,
+            config=TemporalVisualizationConfig(
+                max_plot_points=20 if name.startswith("recovered") else 8
+            ),
+        )
+        visual_manifest = json.loads((visual / "manifest.json").read_bytes())
+        assert visual_manifest["root_run_id"] == interrupted.manifest.run_id
+        assert visual_manifest["source_run_status"] == recorded.manifest.status.value
+        assert visual_manifest["coverage"] == {"start_step": 0, "end_step_exclusive": expected_end}
+
     for query in (
         lineage_diversity_series,
         genetic_diversity_series,

@@ -1,0 +1,683 @@
+{
+  "analytical_schemas": {
+    "energy_analysis": 1,
+    "lineage_genetic_analysis": 1,
+    "mortality_analysis": 1,
+    "population_analysis": 1,
+    "survival_analysis": 1
+  },
+  "coverage": [
+    {
+      "case_id": "baseline",
+      "completed_seed_count": 3,
+      "eligible_seed_count": 3,
+      "excluded_seed_count": 0,
+      "expected_seed_count": 3,
+      "failed_seed_count": 0,
+      "missing_seed_count": 0,
+      "stopped_seed_count": 0
+    },
+    {
+      "case_id": "constant_environment",
+      "completed_seed_count": 3,
+      "eligible_seed_count": 3,
+      "excluded_seed_count": 0,
+      "expected_seed_count": 3,
+      "failed_seed_count": 0,
+      "missing_seed_count": 0,
+      "stopped_seed_count": 0
+    },
+    {
+      "case_id": "no_mutation",
+      "completed_seed_count": 3,
+      "eligible_seed_count": 3,
+      "excluded_seed_count": 0,
+      "expected_seed_count": 3,
+      "failed_seed_count": 0,
+      "missing_seed_count": 0,
+      "stopped_seed_count": 0
+    }
+  ],
+  "created_at_utc": "2026-11-28T21:03:10.625414Z",
+  "files": {
+    "comparison.png": "070e3065aa6a7cb2e8d665ec2f4319c75db9696ded1f8eb33b2d7ab67fcd3540"
+  },
+  "highlighted_lineage_ids": [],
+  "kind": "comparison",
+  "lineage_selection": "descendants",
+  "plot_reduction": "ordered_bucket_min_max_with_null_breaks",
+  "renderer_version": "3.11.1",
+  "represented_points": {
+    "comparison": {
+      "paired_time_series.parquet:constant_environment": 6,
+      "paired_time_series.parquet:no_mutation": 6,
+      "time_series_summary.parquet:baseline": 6,
+      "time_series_summary.parquet:constant_environment": 6,
+      "time_series_summary.parquet:no_mutation": 6
+    }
+  },
+  "source_comparison_id": "80135ae5-b82a-4ff5-a31f-8972dd3b83fd",
+  "source_experiment_id": "ca1cf2db-592f-4e76-9ea2-d7d9756d00da",
+  "source_hashes": {
+    "manifest.json": "2810c225119253ab81ee6ce5e2ea80cfcb52fc32bdf1b45731365194422a2b19",
+    "paired_time_series.parquet": "79727fd69553422f16d8d04f095caf5d56cac9d0cefe1f1dbbfd4fb14f58a6e2",
+    "time_series_summary.parquet": "52e0ca82e75a4fde95582d2c4df975494971e25d2f057032e510743d6cf8e181"
+  },
+  "source_runs": [
+    {
+      "artifacts": [
+        {
+          "byte_size": 2026,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "2cbd48297345d7b9692fd6021ca05c49434daaef7140341379b1a15e623764d9"
+        },
+        {
+          "byte_size": 3167,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "cdd6f7571103407a2d23ae20f6e88a2d87c94e1ece3b9a5c1276761126cbfe70"
+        },
+        {
+          "byte_size": 2903,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "d9e3e9c52a205bb7dea127b3b1c3c2d79801495bbc120c65a249d6ebb7353bc9"
+        },
+        {
+          "byte_size": 5387,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "7db3162fa41cecd69b77ea360b6620cbbfe59d5c1ce16eb6a2c24c5e6b684680"
+        },
+        {
+          "byte_size": 9199,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "eb040ec85911aed2b59668dd786e188de4d5f0e974e00878ad0ffe7901a86221"
+        },
+        {
+          "byte_size": 3364,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "c5dc296d5ab1f035f0732e66b0e10c82bda6a55fc631eb082a0e8c6ba8a02f8d"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "55cbdbb6aff45fb5feace30bac33784dd0b7ec32be3070e8a7f9b7d2d3c9dcf3"
+        }
+      ],
+      "config_hash": "e5771b00ea564c82aa8a4dae11243d0fe07c43d3314bec53b1d3e609a74a5996",
+      "manifest_sha256": "a13d4d0ce3200aba038b8d98cf6740207161c351b00b9ddb97a126d81a1c484a",
+      "recovery": null,
+      "run_id": "24044675-038c-4f96-8cab-166ee8edb937"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 2026,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "df4a6d1cbb48b73abe9d1d5310e9b1dd4d3ede17e45e4b98586b0efc8e5e6336"
+        },
+        {
+          "byte_size": 3162,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "46c2b2f9a65c0560589784e76fbce1a5417be12878d4668e0b363d35f0e3e29f"
+        },
+        {
+          "byte_size": 2903,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "a207300cd9d417536d22a51f205507078e14f2077c828e5f9a694e35ee7badce"
+        },
+        {
+          "byte_size": 5405,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "06841b920bfa09412dfe39abe4cb74ca67fc139283073a58065799479240e464"
+        },
+        {
+          "byte_size": 9205,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "771bcaa16027c9289968dcdb67c64b99c09eadae8ca53b23cbfd72bb6e95dc4c"
+        },
+        {
+          "byte_size": 3364,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "5550a18d39bc90122af83a840d4b4c723cd9c1d36ca8d0d2821831d543777296"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "48699112baedc13ae37a3b3135077bd2f3943b72cb89bfc152fecef475eb5398"
+        }
+      ],
+      "config_hash": "f0f0ed74ec6f9d04f3a0ef5779624d5d0cd9812bf00aa5ad63beb2e310f3783e",
+      "manifest_sha256": "cede3478b660c67fdd6b5628e2fd3c1c5487307c34b00bd34d567cda5819e334",
+      "recovery": null,
+      "run_id": "38dd118b-3983-4178-8b60-fb346ebc4997"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 2026,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "bc2999864e4a4b2a0d03a423c6ba964028f8b65573fc4319eadc4a97b5dbdcd5"
+        },
+        {
+          "byte_size": 3173,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "34bcaec21f685883d4db103537e11668916d126732ca78a2c558a78c6a4c151c"
+        },
+        {
+          "byte_size": 3542,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "d3e056782abf4b691dc820a18e01eb322a6b1b52bb035851fc4d5c940a6d184d"
+        },
+        {
+          "byte_size": 5434,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "a2c54eda2f0dcfbc560185d3fb650c822ed4435e45d3fb896fcb6cd233877926"
+        },
+        {
+          "byte_size": 9242,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "ec564e6a09caf38b150a256a4c4385cf599bfe7d5d10b4cf46337d7379e6c5dd"
+        },
+        {
+          "byte_size": 4562,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "22de2c66e8742ebcbd9eb233015d921a67d85793769a147ff3ec7e69d1b6f161"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "1a43c674ff7caafd2b4c37d9aa06f7ffad32779f69049eb5a1e6f68e7602b615"
+        }
+      ],
+      "config_hash": "27405853b0b76469a29097d2a42e9a499a32eb3e2430c8388452186060e28ac6",
+      "manifest_sha256": "9b7469a79c9959d072744d9d016ef673a8c76a303e75541ddbbed24eb8c31d10",
+      "recovery": null,
+      "run_id": "22c955b0-3c79-4c7c-80b6-de569ca164c9"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 2026,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "1118cf6f481dab072a67a608e6b208ddbad5b82a288a1af3f124809320fa38b8"
+        },
+        {
+          "byte_size": 3167,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "cdd6f7571103407a2d23ae20f6e88a2d87c94e1ece3b9a5c1276761126cbfe70"
+        },
+        {
+          "byte_size": 2903,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "d6e086b4207a28bf3f62a55407b3f4667c95a1315602a0e9765cc9d6a6796253"
+        },
+        {
+          "byte_size": 5387,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "e7f26c56877af0950f9ae73b80951f0dffcfd383955df83fc42f57ee6238ce13"
+        },
+        {
+          "byte_size": 9173,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "c48ef546c18385bce2430abd92c85cb59ced6b8e61c19fcde22f0b1be61a9ecf"
+        },
+        {
+          "byte_size": 3364,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "debb476f1f98a65e5867661a6fddbdb0acf2b0b9c39fa1b5a7c50efea11aa24c"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "97f762a09d853d8d61f25717f428f321596ecb0e6d643c241ce981a7fa9b795e"
+        }
+      ],
+      "config_hash": "df423e984abee99d241e648b3bad4681d1a08a920038de10911cc5dcf2529251",
+      "manifest_sha256": "18d240011d09433a34a3e2ced76fb903f7d643a3db75f6fa5f38afa0e499fc70",
+      "recovery": null,
+      "run_id": "9f19c811-20e4-4f0c-a737-aecb50a2fbfa"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 2026,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "78a72856d5a0e7f38ff8f5dfc254a8d6d66b5db150a1d70f17573d382e8106eb"
+        },
+        {
+          "byte_size": 3162,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "46c2b2f9a65c0560589784e76fbce1a5417be12878d4668e0b363d35f0e3e29f"
+        },
+        {
+          "byte_size": 2903,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "35a36e80dcd047b40743287468ae73bcebaefac80d5acce2cb600c6dc702b556"
+        },
+        {
+          "byte_size": 5405,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "709ac55c43789980220027d1a6fc8c169c89c55b38dd4ecad96b683fe4fe933d"
+        },
+        {
+          "byte_size": 9176,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "973f71717ad471b5ca9fd341a2b64947072519cd2e4b864adc6718e4d034c49b"
+        },
+        {
+          "byte_size": 3364,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "b53b449c577f82c3af24d78c1d6ab71d790cbeb895dbf98f00e6e59db7f4d248"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "476af96583cb6df275e92aa30054e52d5565b58b4f3db865530db2b3bbec8351"
+        }
+      ],
+      "config_hash": "c4b3602bba0f3a0ff94d5c7a564f63f06fd75fb136f9e041f9adffc79ed6a2e9",
+      "manifest_sha256": "6b33967af400cc19af06a3a3f6924a508bbf9045f95c0508c0c17137af0c1dc6",
+      "recovery": null,
+      "run_id": "1b8b7379-5757-4cd9-88de-e4cb666f8baf"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 2026,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "8d44dff1244f6d5a59bb13e912f20956b0d2d39dad8ba669dd939a121f34a57a"
+        },
+        {
+          "byte_size": 3173,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "34bcaec21f685883d4db103537e11668916d126732ca78a2c558a78c6a4c151c"
+        },
+        {
+          "byte_size": 3542,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "b7f93ee5d297286357d351572a7047e5028c99d8e3a33592435f6cc3fdc6098f"
+        },
+        {
+          "byte_size": 5434,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "70266be61cb20359cb659b028c5fff12bede9b0491dc942125807caa9c7f209e"
+        },
+        {
+          "byte_size": 9184,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "ee8dc2274300eb25860e280b85608480ff0de73db0f0f63f164acb7ade6577b2"
+        },
+        {
+          "byte_size": 4562,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "e41bdf434528c3e9b902a5de5bb863ac831ee38d199e33cc0c9c9e1717375274"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "bcb6c4ef69d67664b76e735d303c06794b9461b1aa47c073742128b6e3cf5bf8"
+        }
+      ],
+      "config_hash": "9d879c3ff910b22959fbd1943de7b0c8371a7555366264096084b5f5059b696f",
+      "manifest_sha256": "881a0464baa25ca12ed55e91406968022efcd758ca3e6ff587ae64b76dccca2a",
+      "recovery": null,
+      "run_id": "8eb02f76-23ce-41a9-bd4a-c55cc86e5928"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 1888,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "ebf143a8d176f956d1d7c8398d211276b45a43afe359cbc7c2d840014e95b06c"
+        },
+        {
+          "byte_size": 3167,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "cdd6f7571103407a2d23ae20f6e88a2d87c94e1ece3b9a5c1276761126cbfe70"
+        },
+        {
+          "byte_size": 2903,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "ced3a88bfd58f4b2968f398d71ee6f4639d172b48deb7a8342bc32be3614370d"
+        },
+        {
+          "byte_size": 5378,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "63829800525035f46835d120faabe29c4049d333588ec753b9858789e718efa4"
+        },
+        {
+          "byte_size": 9199,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "c8c68ba41a2281bf413d8b70a001d64bb58acf7b251e21c8167ac909445aeb00"
+        },
+        {
+          "byte_size": 3364,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "2fc88c5540e5f75620c07f57017d231312e2079e90a3f17395b57c4aee5452e5"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "007fbc88924801558c44a66272b81a90067d06f2c1442bbef7ab2983cea95ee7"
+        }
+      ],
+      "config_hash": "00fbdd141238205e312e5f38369d43a40f4cf710441a5af292f1386cf49b18f5",
+      "manifest_sha256": "ce0e91f7e723a177bbef2a87eaa8307035cc8820f1c82e2ba03726b0f14e57e4",
+      "recovery": null,
+      "run_id": "51986d31-3703-4abd-8ece-5ae45103e042"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 1888,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "3693b18692c07b40f8d3797ccf954a590832fcd57bf88ef6786adf1f9167254f"
+        },
+        {
+          "byte_size": 3162,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "46c2b2f9a65c0560589784e76fbce1a5417be12878d4668e0b363d35f0e3e29f"
+        },
+        {
+          "byte_size": 2903,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "5e1b62fe78c89cf0d901e8697e4ad341b2ececac5c133f5e218a2a2670dda5d4"
+        },
+        {
+          "byte_size": 5405,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "cba339fc239789ae047940ff9f149429afa4d8258081f34c5418e985bf8d5b70"
+        },
+        {
+          "byte_size": 9205,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "72c315a16da5177f5888dca66bae16b993ec0396b43bce80b05fa4a06431395a"
+        },
+        {
+          "byte_size": 3364,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "63d4e333ef3276976b976aea38903b9a87ff5a04b00b3feba1c08a05848fe4cc"
+        },
+        {
+          "byte_size": 552,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "004306fe28973aedf12c9e57cdfd90046234677e8d0ccf0b76c601c987ae5c02"
+        }
+      ],
+      "config_hash": "89c4bddc4d7cebf15616db11cb7ee2e89d082f5c6dc0b5128242e2f64cc4f762",
+      "manifest_sha256": "28da962b85bb0aee68a5f4b94bb4cd5ea7ef1925a45ad581ba8653f7af3e411a",
+      "recovery": null,
+      "run_id": "b770a111-3e7f-4025-9ae6-97e451a47f04"
+    },
+    {
+      "artifacts": [
+        {
+          "byte_size": 1888,
+          "kind": "configuration",
+          "media_type": "application/json",
+          "name": "config",
+          "relative_path": "config.json",
+          "sha256": "f4ce74c522d0a29703872bcf87f3c63f35ddb17527b508f9a0f3f6e5b63129c2"
+        },
+        {
+          "byte_size": 3173,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "founders_v1",
+          "relative_path": "artifacts/analysis/founders.parquet",
+          "sha256": "34bcaec21f685883d4db103537e11668916d126732ca78a2c558a78c6a4c151c"
+        },
+        {
+          "byte_size": 3542,
+          "kind": "parquet_dataset_index",
+          "media_type": "application/json",
+          "name": "parquet_dataset_index",
+          "relative_path": "artifacts/parquet/datasets.json",
+          "sha256": "c7bc9c87cf23dfd7cd843d117dc603b3baeefd50d674c2d68ab92e6aa7d8e135"
+        },
+        {
+          "byte_size": 5436,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "agent_lifecycle_summary_v1",
+          "relative_path": "artifacts/analysis/agent_summary.parquet",
+          "sha256": "ac21edbbf69609866fb61f8a67d435e6d6e5ed218badb4ba9f7abd35fdcfac16"
+        },
+        {
+          "byte_size": 9242,
+          "kind": "analysis_parquet",
+          "media_type": "application/vnd.apache.parquet",
+          "name": "lineage_outcome_summary_v1",
+          "relative_path": "artifacts/analysis/lineage_summary.parquet",
+          "sha256": "5c9d9cc7a3eec9c5abaa7f5cd7500819f7538768d984d5f0f33d6e04a2a20b4d"
+        },
+        {
+          "byte_size": 4562,
+          "kind": "highlighted_genome_index",
+          "media_type": "application/json",
+          "name": "highlighted_genome_index",
+          "relative_path": "artifacts/genomes/index.json",
+          "sha256": "77471e975388a7c8e35ce869247957cdc0b02b8af7a47e10a04297aac3a5382e"
+        },
+        {
+          "byte_size": 553,
+          "kind": "summary",
+          "media_type": "application/json",
+          "name": "summary",
+          "relative_path": "summary.json",
+          "sha256": "db7e6604ebbc595975fb458d1e548a5c89aa7d5979ea89281abaee8cbfb41464"
+        }
+      ],
+      "config_hash": "b577eea2c38e4bf33bd3fb7f5e5b7e77ca16b2ce862f94ad00ab75d5a2c71838",
+      "manifest_sha256": "07464cdefb4857b217c15dfb8776f3e6cf686e4960086506e147d346a689dcd3",
+      "recovery": null,
+      "run_id": "643a3a7e-d2da-4303-8aac-c6216f0250f5"
+    }
+  ],
+  "temporal_analysis": {
+    "alignment": "COMMON_STEPS",
+    "environment_control": "constant_environment",
+    "environment_windows": {
+      "after": {
+        "end_step_exclusive": 6,
+        "start_step": 4
+      },
+      "before": {
+        "end_step_exclusive": 2,
+        "start_step": 0
+      },
+      "during": {
+        "end_step_exclusive": 4,
+        "start_step": 2
+      }
+    },
+    "metric_name": "population_after",
+    "observed_steps": {
+      "count": 6,
+      "first": 0,
+      "last": 5
+    },
+    "window": {
+      "end_step_exclusive": 6,
+      "start_step": 0
+    }
+  },
+  "visualization_config": {
+    "dpi": 150,
+    "figure_height": 8,
+    "figure_width": 10,
+    "max_highlighted_lineages": 5,
+    "max_plot_points": 2000,
+    "show_environment_changes": true,
+    "window_steps": 100
+  },
+  "visualization_id": "61529906-da5c-4e4b-9d90-2365094c45cf",
+  "visualization_schema_version": 1
+}

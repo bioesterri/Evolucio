@@ -52,8 +52,9 @@ uv run evolucio visualize animate "$RUN" --start-step 4 --end-step 12 --snapshot
 `world` tria per defecte l'última captura. Un pas absent produeix un error
 amb els passos disponibles. Per al GIF, els extrems de l'interval són
 inclusius. `--snapshot-stride` tria una de cada N captures existents dins
-l'interval, començant per la primera. `--max-frames` talla la seqüència
-seleccionada després d'aplicar el stride. `--fps` fixa la velocitat de
+l'interval, començant per la primera. Si se supera `--max-frames`, el
+mostreig reparteix les captures i conserva l'inici i el final de l'interval
+quan el límit és almenys dos. `--fps` fixa la velocitat de
 reproducció visual, uniforme per fotograma i arrodonida a centèsimes de
 segon pel format GIF. L'animació etiqueta el pas real i el manifest conserva
 els intervals reals entre captures, encara que siguin irregulars.
