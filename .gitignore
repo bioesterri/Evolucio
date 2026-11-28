@@ -25,3 +25,6 @@ runs/
 # Local experimental plans and derived comparisons
 /experiments/
 /comparisons/
+
+# Local derived visualizations
+/visualizations/

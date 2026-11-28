@@ -26,6 +26,7 @@ from .genome_commands import genome_app
 from .mlflow_command import MlflowFlag, MlflowInterval, MlflowRequired, mlflow_app
 from .recovery_commands import recovery_app
 from .run_command import run_config
+from .visualization_commands import visualize_app
 
 app = typer.Typer(
     help="Validate, inspect and execute Evolució configurations.",
@@ -36,6 +37,7 @@ app.add_typer(mlflow_app, name="mlflow")
 app.add_typer(recovery_app, name="recovery")
 app.add_typer(checkpoint_app, name="checkpoint")
 app.add_typer(snapshot_app, name="snapshot")
+app.add_typer(visualize_app, name="visualize")
 config_app = typer.Typer(help="Validate and inspect normalized configurations.")
 app.add_typer(config_app, name="config")
 app.add_typer(batch_app, name="batch")

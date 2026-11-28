@@ -1,0 +1,50 @@
+{
+  "animation_config": {
+    "end_step": null,
+    "frames_per_second": 3,
+    "max_frames": 4,
+    "snapshot_stride": 1,
+    "start_step": null
+  },
+  "created_at_utc": "2026-11-28T18:02:55.740435Z",
+  "files": {
+    "world-animation.gif": "bfc64141e3263e1d836ca560ebf37857c88f72d766626f19f8e1f81d537146d8"
+  },
+  "gif_encoder_version": "12.3.0",
+  "playback": "uniform_per_frame",
+  "renderer_version": "3.11.1",
+  "root_run_id": "f9a810d9-9053-4311-804a-c701ecabe3fe",
+  "snapshot_step_intervals": [
+    4,
+    4
+  ],
+  "source_config_hash": "178fd8d035490cc595ce0bd09a59f382efc6356bc1c702db2a1de75dcf350785",
+  "source_experiment_id": null,
+  "source_run_id": "f9a810d9-9053-4311-804a-c701ecabe3fe",
+  "source_run_status": "completed",
+  "source_snapshot_hashes": {
+    "12": "0f54a5d442727bcb7ac963ef68dae3055a52b931c7b8520a8ef68a053c2abd3f",
+    "4": "4c682b82b5aa514fe12ef179ce75cf366a43e314466c55b38b4f82529a9b19a1",
+    "8": "9b27f1625abc694c702c56fccf1bdab1abece7e7b2707b811b01bd90b5d8cd8c"
+  },
+  "source_snapshot_steps": [
+    4,
+    8,
+    12
+  ],
+  "visualization_config": {
+    "dpi": 100,
+    "figure_height": 5,
+    "figure_width": 8,
+    "highlighted_lineage_ids": [
+      0,
+      3
+    ],
+    "mode": "resources",
+    "show_agents": true,
+    "show_axes": true,
+    "show_colorbar": true
+  },
+  "visualization_id": "bdb51bfd-90af-4029-a24e-591d00d1fcef",
+  "visualization_schema_version": 1
+}
