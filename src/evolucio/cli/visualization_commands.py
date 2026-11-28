@@ -1,4 +1,4 @@
-"""Offline snapshot visualization commands."""
+"""Offline simulation visualization commands."""
 
 from pathlib import Path
 from typing import Annotated
@@ -9,7 +9,7 @@ from evolucio.visualization.types import WorldMode, WorldVisualizationConfig
 
 from .formatting import json_text
 
-visualize_app = typer.Typer(help="Render verified persisted snapshots offline.")
+visualize_app = typer.Typer(help="Render validated run data and experimental comparisons offline.")
 Lineages = Annotated[list[int] | None, typer.Option("--highlight-lineage")]
 
 
@@ -68,6 +68,7 @@ def animate(
     snapshot_stride: Annotated[int, typer.Option(min=1)] = 1,
     max_frames: Annotated[int, typer.Option(min=1)] = 100,
     fps: Annotated[int, typer.Option(min=1)] = 5,
+    with_timeline: Annotated[bool, typer.Option("--with-timeline")] = False,
     highlight_lineage: Lineages = None,
 ) -> None:
     """Export a GIF with uniform playback of selected existing snapshots."""
@@ -80,6 +81,78 @@ def animate(
     animation = AnimationConfig(start_step, end_step, snapshot_stride, max_frames, fps)
     typer.echo(
         export_visualization(
-            open_visualization_run(run_dir), config=config, output=output, animation=animation
+            open_visualization_run(run_dir),
+            config=config,
+            output=output,
+            animation=animation,
+            with_timeline=with_timeline,
         )
     )
+
+
+@visualize_app.command("metrics")
+def metrics(
+    run_dir: Path,
+    output: Annotated[Path | None, typer.Option("--output-dir")] = None,
+    window_steps: Annotated[int, typer.Option(min=1)] = 100,
+    max_plot_points: Annotated[int, typer.Option(min=4)] = 2000,
+) -> None:
+    from evolucio.visualization.reports import export_report
+    from evolucio.visualization.temporal import TemporalVisualizationConfig
+
+    config = TemporalVisualizationConfig(window_steps=window_steps, max_plot_points=max_plot_points)
+    typer.echo(export_report(run_dir, "metrics", output=output, config=config))
+
+
+@visualize_app.command("lineages")
+def lineages(
+    run_dir: Path,
+    output: Annotated[Path | None, typer.Option("--output-dir")] = None,
+    top_k: Annotated[int, typer.Option(min=1, max=8)] = 5,
+    rank: Annotated[str, typer.Option("--rank")] = "descendants",
+    highlight_lineage: Lineages = None,
+) -> None:
+    from evolucio.visualization.lineages import LineageRank
+    from evolucio.visualization.reports import export_report
+    from evolucio.visualization.temporal import TemporalVisualizationConfig
+
+    config = TemporalVisualizationConfig(max_highlighted_lineages=top_k)
+    typer.echo(
+        export_report(
+            run_dir,
+            "lineages",
+            output=output,
+            config=config,
+            rank=LineageRank(rank),
+            explicit=tuple(highlight_lineage or ()),
+        )
+    )
+
+
+@visualize_app.command("summary")
+def summary(
+    run_dir: Path,
+    output: Annotated[Path | None, typer.Option("--output-dir")] = None,
+    window_steps: Annotated[int, typer.Option(min=1)] = 100,
+) -> None:
+    from evolucio.visualization.reports import export_report
+    from evolucio.visualization.temporal import TemporalVisualizationConfig
+
+    typer.echo(
+        export_report(
+            run_dir,
+            "summary",
+            output=output,
+            config=TemporalVisualizationConfig(window_steps=window_steps),
+        )
+    )
+
+
+@visualize_app.command("comparison")
+def comparison(
+    comparison_dir: Path,
+    output: Annotated[Path | None, typer.Option("--output-dir")] = None,
+) -> None:
+    from evolucio.visualization.reports import export_report
+
+    typer.echo(export_report(comparison_dir, "comparison", output=output))

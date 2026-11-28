@@ -1,0 +1,98 @@
+{
+  "analysis_input_hashes": {
+    "artifacts/analysis/agent_summary.parquet": "0982b6bd9a1e2ca2f8409c8805ddd7934f6f14d5d5b86b623b71f59498900f43",
+    "artifacts/analysis/founders.parquet": "c2431b3a168154efeab338ae2aaac5c0b8e52843444eaa4f0e74075d3c6256d0",
+    "artifacts/analysis/lineage_summary.parquet": "2671a0da7f9ae8d0a7e6ab2985ba27d0d40b69f171b212cdfb3fe71310815dcb",
+    "artifacts/genomes/index.json": "ec7e9f228d935fb1dfbba141e7f364f117c4f5fce4d612e8051996a799b2a097",
+    "artifacts/parquet/births/part-00000000.parquet": "d7399a8001500890e8c590a6c325dda79add241a426d17c55540c10b4205c643",
+    "artifacts/parquet/births/part-00000001.parquet": "97fb70c295977cbb4ad0917d43305c78fb5f75b5429e4eedcd6ac857e9e31721",
+    "artifacts/parquet/datasets.json": "18d322630e9b5c19541b13e59b138ae839b1f5253bf7212a47cc67f58f5aa021",
+    "artifacts/parquet/deaths/part-00000001.parquet": "865ba8fcc3cee62f9e9fe044a48cab47d7b339fce9a2748cd7e9720abafbbc65",
+    "artifacts/parquet/deaths/part-00000002.parquet": "dfd37387b167ae92baa8800fe773a7f218699c3612d2ebb811d9d073f2c6607f",
+    "artifacts/parquet/genealogy/part-00000000.parquet": "78eb90563be4abac45327d9270cb97cc48f5344ae3a93befe81b02f62b90a2e3",
+    "artifacts/parquet/genealogy/part-00000001.parquet": "8220379ee4fea099ec451bad64304e5ea68c61999dc7b5edbcae34fe49b48d41",
+    "artifacts/parquet/metrics/part-00000000.parquet": "5e4ab199bf713bbb7c55a276753c384cabf232264e5498a080c83b8662ae9de9",
+    "artifacts/parquet/metrics/part-00000001.parquet": "c4c3fe15deba1f52ee94fbc419ad4c2bf2c9d15aebc94c20dc9343cde36c69aa",
+    "artifacts/parquet/metrics/part-00000002.parquet": "47ee43d1f0bd5fed5dda44fc06dd32d567d05fe4126f93c7f50516fa0a1916d5",
+    "artifacts/zarr/index.json": "c078bd74ed5ba96c116edd74d31d219cf2646ed412a46397bae26070eff43952",
+    "config.json": "82a8bd8537abc87635ce6617a02b356b7c0f686ede571400f534a586dc7035aa",
+    "summary.json": "9cc21f261bdf22d89bc1f624de40c61aac61122b9863e6de214e5fd0685b9e08"
+  },
+  "analysis_schemas": {
+    "energy_analysis": 1,
+    "mortality_analysis": 1,
+    "population_analysis": 1,
+    "survival_analysis": 1
+  },
+  "animation_config": {
+    "end_step": null,
+    "frames_per_second": 5,
+    "max_frames": 3,
+    "snapshot_stride": 1,
+    "start_step": null
+  },
+  "coverage": {
+    "end_step_exclusive": 12,
+    "start_step": 0
+  },
+  "created_at_utc": "2026-11-28T20:56:51.155040Z",
+  "effective_frame_cap": 3,
+  "files": {
+    "sampled.gif": "70c7fe765589fd400aa66aa9056aad89fd6e16ce15c5a335640fd2aacd6cd521"
+  },
+  "gif_encoder_version": "12.3.0",
+  "irregular_snapshot_intervals": false,
+  "playback": "uniform_per_frame",
+  "renderer_version": "3.11.1",
+  "root_run_id": "05dc022b-e0e8-40f9-966d-037540f64b82",
+  "selection_method": "stride_then_evenly_spaced_capture_indices",
+  "snapshot_step_intervals": [
+    4,
+    4
+  ],
+  "source_config_hash": "eab3306266d5b9d2b3317cddb3c299a9de849434b70560a2e87dee82ae72a001",
+  "source_experiment_id": null,
+  "source_manifest_sha256": "c64561026bb9f2a2bd2eada40f76468b11ad7940643e69039349ab5799e04dcf",
+  "source_run_id": "05dc022b-e0e8-40f9-966d-037540f64b82",
+  "source_run_status": "completed",
+  "source_snapshot_hashes": {
+    "12": "c897350ac360b4167f59cbd0120e56748f81cefce0478c073f7cbf968a6770c9",
+    "4": "f055deb645e56666a71f67cbc2ee9a89336938eb9389024594903fb624139d84",
+    "8": "867bd0b1f2b49ec08a9ba2a82701673738965ac93ccd218233471b1b43941ce9"
+  },
+  "source_snapshot_steps": [
+    4,
+    8,
+    12
+  ],
+  "timeline_config": {
+    "dpi": 150,
+    "figure_height": 8,
+    "figure_width": 10,
+    "max_highlighted_lineages": 5,
+    "max_plot_points": 2000,
+    "show_environment_changes": true,
+    "window_steps": 100
+  },
+  "timeline_plot_reduction": "ordered_bucket_min_max_with_null_breaks",
+  "timeline_population_sampled": false,
+  "timeline_represented_points": 13,
+  "visualization_config": {
+    "dpi": 100,
+    "figure_height": 5,
+    "figure_width": 12,
+    "highlighted_lineage_ids": [
+      6,
+      11,
+      7,
+      8,
+      0
+    ],
+    "mode": "resources",
+    "show_agents": true,
+    "show_axes": true,
+    "show_colorbar": true
+  },
+  "visualization_id": "6cbf6e86-b3ab-4b2a-94f5-b9385e1469d2",
+  "visualization_schema_version": 2
+}

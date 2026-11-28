@@ -8,7 +8,16 @@ import polars as pl
 from evolucio.persistence.loaders.run_data import RunData
 
 from .types import DEFAULT_ANALYSIS_POLICY, AnalysisPolicy, AnalysisUnavailableError, AnalysisWindow
-from .windows import AnalysisRun, count, ratio, validated, window_bounds, window_key, within
+from .windows import (
+    AnalysisRun,
+    count,
+    ratio,
+    validated,
+    window_bounds,
+    window_grid,
+    window_key,
+    within,
+)
 
 
 def _counts(frame: pl.LazyFrame, step: str, name: str) -> pl.LazyFrame:
@@ -103,6 +112,28 @@ def population_by_window(
             ),
         )
         .sort("window_start")
+    )
+
+
+def demographic_flows_by_window(
+    run: RunData | AnalysisRun, window_steps: int, window: AnalysisWindow | None = None
+) -> pl.LazyFrame:
+    """Count complete event flows without requiring the initial census."""
+    data = validated(run)
+    coverage = data.bounds(window)
+    result = window_grid(window_steps, coverage)
+    for stream, step, name in (
+        (data.run.scan_births(), "birth_step", "births_total"),
+        (data.run.scan_deaths(), "death_step", "deaths_total"),
+    ):
+        counts = (
+            stream.filter(within(step, coverage))
+            .group_by(window_key(step, window_steps))
+            .agg(count().alias(name))
+        )
+        result = result.join(counts, on="window_start", how="left")
+    return result.with_columns(pl.col("births_total", "deaths_total").fill_null(0)).sort(
+        "window_start"
     )
 
 
