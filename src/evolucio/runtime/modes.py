@@ -155,6 +155,7 @@ def run_with_mode(
     benchmark_consumer: ChunkConsumer | None = None,
     stop_controller: StopController | None = None,
     on_dispatch: Callable[[int, int], None] | None = None,
+    observe_seconds: Callable[[str, float], None] | None = None,
 ) -> ModeRunResult:
     """Dispatch instrumentation centrally without changing config or horizon."""
     policy = get_mode_policy(mode)
@@ -206,5 +207,6 @@ def run_with_mode(
             consumer=consumer,
             stop_controller=stop_controller,
             on_dispatch=on_dispatch,
+            observe_seconds=observe_seconds,
         ),
     )
