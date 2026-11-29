@@ -1,74 +1,36 @@
 # Projecte Evolució
 
-Projecte Evolució és un prototip de vida artificial evolutiva orientat a estudiar poblacions d'agents simples en un món 2D amb simulacions repetibles i auditables.
+Projecte de vida artificial per estudiar com canvien poblacions d’agents en un món 2D amb recursos limitats. L’energia, la mortalitat, la reproducció asexual i la mutació heretable generen trajectòries que es poden inspeccionar i comparar entre llavors.
 
-## Objectiu del prototip inicial
+El motor JAX executa la dinàmica del món. El runtime del host valida la configuració, executa passos en blocs i escriu resultats Parquet i captures Zarr. L’anàlisi, la visualització, PostgreSQL i MLflow operen sobre aquesta capa. [Arquitectura general](docs/arquitectura-general.md) · [Contractes d’arquitectura](docs/reference/architecture_boundaries.md)
 
-El prototip inicial ha de validar un bucle evolutiu mínim en què agents neuronals simples sobreviuen, consumeixen recursos, es reprodueixen de manera asexual i transmeten mutacions heretables. La selecció ha d'emergir de l'entorn, no d'una funció externa de fitness.
+## Instal·lació i primer run
 
-## Requisits
+Cal Python 3.12 i [uv](https://docs.astral.sh/uv/). El procediment verificat utilitza Bash, Linux x86-64 i el backend CPU. La instal·lació local mínima és `uv sync --locked --no-default-groups`. JAX, Equinox, Pydantic, PyYAML, Typer, Polars i Zarr són dependències del paquet. L’extra `visualization` afegeix Matplotlib i Pillow, `analysis` proporciona PyArrow per a fluxos que el necessitin, `persistence` inclou les integracions PostgreSQL i MLflow, i `benchmark` afegeix psutil.
 
-- Python 3.12.
-- [uv](https://docs.astral.sh/uv/) per gestionar el projecte, l'entorn i les dependències.
+Des d’una còpia del repositori:
 
-## Preparació de l'entorn
-
-```console
-uv sync --group dev
+```bash
+uv sync --locked --no-default-groups --extra visualization --extra benchmark
+export JAX_PLATFORMS=cpu
+uv run --no-sync evolucio config validate examples/reference/configs/smoke.json
+uv run --no-sync evolucio run examples/reference/configs/smoke.json --steps 4 --chunk-steps 2 --snapshot-every 2 --snapshot-on-completion
 ```
 
-## Comprovació del paquet
+La CLI imprimeix `run_dir` i crea un directori per UUID a `runs/`. [Guia ràpida](docs/quickstart.md)
 
-```console
-uv run python -c "import evolucio"
-```
+Per provar una GPU, cal un backend JAX compatible amb el dispositiu i els drivers. Consulta la [instal·lació de JAX](https://docs.jax.dev/en/latest/installation.html), deixa que JAX detecti l’accelerador i comprova el backend efectiu. La v0.1 s’ha verificat amb CPU de Linux. Windows natiu i GPU queden pendents de verificació.
 
-## Qualitat i integració contínua
+## Integracions i desenvolupament
 
-GitHub Actions executa les mateixes portes de qualitat sobre Linux, Python 3.12 i el backend
-CPU de JAX. La cobertura global mínima és del 90 %. La CI no valida acceleració GPU o TPU.
+Instal·la l’extra `persistence` i configura `EVOLUCIO_DATABASE_URL` i `MLFLOW_TRACKING_URI` quan vulguis registrar un run en serveis. El flux local de la guia ràpida funciona directament des del disc. [Guia d’usuari](docs/user_guide.md) · [Registre PostgreSQL](docs/reference/postgresql_registry.md) · [Seguiment MLflow](docs/reference/mlflow_tracking.md)
 
-```console
-uv sync --locked --group dev
-uv lock --check
-uv run ruff check .
-uv run ruff format --check .
-uv run pyright
-uv run lint-imports
-uv run coverage erase
-uv run coverage run -m pytest
-uv run coverage report
-uv build
-```
+Per desenvolupar, executa `uv sync --group dev --extra persistence --extra visualization --extra benchmark` i `uv run --no-sync pytest`. Les proves de serveis requereixen un PostgreSQL de proves dedicat. [Contribució](CONTRIBUTING.md) · [Informe v0.1.0](docs/releases/v0.1.0.md)
 
-## Extres opcionals
+## Referències
 
-Els extres `persistence`, `analysis` i `visualization` preparen les dependències
-d'infraestructura corresponents, però no formen part de la instal·lació base. S'activaran quan
-els PR posteriors implementin aquestes capes.
-
-## Principis essencials
-
-- Selecció ambiental emergent.
-- Reproducció asexual.
-- Mutació heretable.
-- Agents neuronals simples.
-- Experiments repetibles.
-
-## Documentació principal
-
-- [Arquitectura tècnica](docs/architecture/projecte_evolucio_arquitectura_tecnica_sistema_v1_0.md)
-- [Roadmap de PR](docs/roadmap/projecte_evolucio_llista_pr_prototip_v1_0.md)
-- [Guia de contribució](CONTRIBUTING.md)
-- [Instruccions per a Codex](AGENTS.md)
-- [Configuració d’experiments](docs/configuration.md)
-- [CLI de validació, inspecció i execució](docs/reference/cli.md)
-- [Lots d’experiments amb paired seeds](docs/reference/experiment_batches.md)
-- [Registres locals de runs i verificació d’artefactes](docs/reference/local_run_records.md)
-
-## Estat d'implementació
-
-El paquet inclou configuració validada, motor de simulació per chunks i DTOs host.
-La CLI `evolucio` permet validar, inspeccionar i executar configuracions amb una
-seed explícita. Consulta la [guia CLI](docs/reference/cli.md) per a les ordres i els
-codis de sortida. L'execució CLI encara no incorpora persistència.
+- [Configuracions de referència](docs/reference/configuration.md)
+- [CLI](docs/reference/cli.md)
+- [Guia metodològica](docs/scientific_workflow.md)
+- [Benchmark i memòria](docs/reference/performance_benchmark.md)
+- [Canvis](CHANGELOG.md) i [limitacions conegudes](docs/releases/known_limitations.md)

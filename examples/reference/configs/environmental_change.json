@@ -23,6 +23,10 @@
     "weight_mutation_rate": 0.06,
     "weight_mutation_sigma": 0.08
   },
+  "genome": {
+    "initialization": "glorot_uniform_zero_bias_v1",
+    "schema_version": 1
+  },
   "observations": {
     "perception_radius": 2,
     "schema_version": 1
@@ -60,9 +64,9 @@
     "environment_initial_value": 0.0,
     "environment_schedule": [
       {
-        "start_step": 16,
         "end_step": 48,
         "regeneration_multiplier": 0.35,
+        "start_step": 16,
         "stress_level": 0.65
       }
     ],

@@ -23,6 +23,10 @@
     "weight_mutation_rate": 0.0,
     "weight_mutation_sigma": 0.08
   },
+  "genome": {
+    "initialization": "glorot_uniform_zero_bias_v1",
+    "schema_version": 1
+  },
   "observations": {
     "perception_radius": 2,
     "schema_version": 1
