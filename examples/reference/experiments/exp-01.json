@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "case": "baseline",
+  "name": "Variabilitat del baseline",
+  "question": "Quina variació entre llavors presenta la mateixa configuració?",
+  "hypothesis": "La trajectòria i la genealogia varien entre llavors.",
+  "control": "Mateixa configuració per a totes les rèpliques.",
+  "config_path": "../configs/baseline.json",
+  "seed_set": [
+    61,
+    73,
+    89
+  ],
+  "total_steps": 24,
+  "chunk_steps": 8,
+  "primary_metrics": [
+    "final_population",
+    "births_total"
+  ],
+  "inclusion": "Runs COMPLETED amb validació científica i horitzó complet."
+}

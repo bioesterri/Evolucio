@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "design_version": 1,
+  "experiment_id": "51000000-0000-4000-8000-000000000002",
+  "name": "Contribució de la mutació",
+  "objective": "Canvia la diversitat observada quan s’anul·len les taxes de mutació?",
+  "hypothesis": {
+    "question": "Canvia la diversitat observada quan s’anul·len les taxes de mutació?",
+    "factor": "Taxes de mutació",
+    "criteria": "Contrast descriptiu per llavor amb runs completats i validats durant tot l’horitzó."
+  },
+  "baseline_case_id": "baseline",
+  "cases": [
+    {
+      "case_id": "baseline",
+      "role": "BASELINE",
+      "config_path": "../configs/baseline.json"
+    },
+    {
+      "case_id": "no_mutation",
+      "role": "CONTROL",
+      "config_path": "../configs/no_mutation.json"
+    }
+  ],
+  "seed_set": [
+    61,
+    73,
+    89
+  ],
+  "total_steps": 24,
+  "chunk_steps": 8,
+  "comparison_metrics": {
+    "primary": [
+      "final_population",
+      "births_total"
+    ],
+    "secondary": [
+      "deaths_total",
+      "resource_consumed_total",
+      "genetic_parameter_variance",
+      "maximum_generation",
+      "active_lineage_count",
+      "gross_energy_cost_total"
+    ]
+  },
+  "allowed_config_differences": {
+    "no_mutation": [
+      "evolution.weight_mutation_rate",
+      "evolution.bias_mutation_rate"
+    ]
+  }
+}
