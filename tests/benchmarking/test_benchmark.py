@@ -266,7 +266,7 @@ def test_cli_run_profile_and_suite(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     result = cli.invoke(app, ["benchmark", "suite", "--disable-persistent-cache"])
     assert result.exit_code == 0, result.exception
     assert "05-scalability BLOCKED" in result.output
-    assert dispatch.call_count == 5
+    assert dispatch.call_count == 6
     assert all("--disable-persistent-cache" in call.args[0] for call in dispatch.call_args_list)
     blocked = cli.invoke(app, ["benchmark", "suite", "--max-device-bytes", "1"])
     assert blocked.exit_code == 2
