@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -197,9 +198,12 @@ def run_with_mode(
         )
     from . import run_simulation
 
+    execute: Callable[..., RunRuntimeResult] = run_simulation
+    if observe_seconds is not None:
+        execute = partial(run_simulation, observe_seconds=observe_seconds)
     return ModeRunResult(
         mode=mode,
-        runtime=run_simulation(
+        runtime=execute(
             state=state,
             accumulator=accumulator,
             config=config,
@@ -207,6 +211,5 @@ def run_with_mode(
             consumer=consumer,
             stop_controller=stop_controller,
             on_dispatch=on_dispatch,
-            observe_seconds=observe_seconds,
         ),
     )
