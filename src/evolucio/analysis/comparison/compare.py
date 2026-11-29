@@ -7,7 +7,12 @@ from uuid import uuid4
 
 import polars as pl
 
-from evolucio.experiments.design import ExperimentDesign, PairPolicy, ResolvedDesign, resolve_design
+from evolucio.experiments.design_spec import (
+    ExperimentDesign,
+    PairPolicy,
+    ResolvedDesign,
+    resolve_design,
+)
 
 from .compatibility import ComparabilityReport, compare_compatibility
 from .metrics import Observation, extract_metrics

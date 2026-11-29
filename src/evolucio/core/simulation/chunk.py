@@ -13,7 +13,7 @@ from evolucio.core.state import SimulationState
 from .step import simulation_step
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import CoreConfig
+    from evolucio.core.config import CoreConfig
 
 
 class RunChunkResult(eqx.Module):

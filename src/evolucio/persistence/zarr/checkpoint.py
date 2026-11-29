@@ -19,7 +19,7 @@ from evolucio.core.policy import GENOME_SCHEMA_DIGEST
 from evolucio.core.policy.batch import GenomeBatch
 from evolucio.core.policy.model import PolicyLinear
 from evolucio.core.rng import PRNG_IMPLEMENTATION, RngState
-from evolucio.core.simulation import SIMULATION_STEP_SCHEMA_DIGEST
+from evolucio.core.simulation.schema import SIMULATION_STEP_SCHEMA_DIGEST
 from evolucio.core.state import PopulationState, SimulationState, WorldState
 from evolucio.host.dto import HostArray
 from evolucio.persistence.loaders.errors import UnsupportedSchemaVersionError
@@ -27,7 +27,7 @@ from evolucio.persistence.local.artifacts import artifact_path
 from evolucio.persistence.local.manifest import utc_now
 from evolucio.persistence.local.version_info import code_version_info
 
-from .index import CheckpointRecord, capture_path, indexed_record_for_store
+from .catalog import CheckpointRecord, capture_path, indexed_record_for_store
 from .schemas import (
     ACCUMULATOR_FIELDS,
     CHECKPOINT_SCHEMA_NAME,

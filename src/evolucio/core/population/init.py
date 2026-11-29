@@ -26,7 +26,7 @@ from evolucio.core.state import INACTIVE_POSITION_COORDINATE, PopulationState, W
 from evolucio.core.types import Array
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import EnergyCoreConfig, PopulationCoreConfig
+    from evolucio.core.config import EnergyCoreConfig, PopulationCoreConfig
 
 INITIAL_GENERATION = 0
 INITIAL_AGE = 0

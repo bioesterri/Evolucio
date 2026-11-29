@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from evolucio.config import ExperimentConfig, FrozenConfig, freeze_config, load_config
-from evolucio.runtime.modes import RunMode
+from evolucio.host.run_mode import RunMode
 
 from .types import BatchPlan, BatchRunSpec
 

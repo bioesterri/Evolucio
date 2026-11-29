@@ -102,78 +102,215 @@ fail_under = 90
 
 [tool.importlinter]
 root_package = "evolucio"
-exclude_type_checking_imports = true
+exclude_type_checking_imports = false
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Simulation layers must not depend on CLI"
+name = "Core and host DTOs cannot reach application infrastructure"
 type = "forbidden"
-source_modules = ["evolucio.core", "evolucio.config", "evolucio.runtime", "evolucio.host", "evolucio.persistence"]
-forbidden_modules = ["evolucio.cli"]
+source_modules = ["evolucio.core", "evolucio.host"]
+forbidden_modules = [
+    "evolucio.config", "evolucio.runtime", "evolucio.persistence", "evolucio.tracking",
+    "evolucio.recovery", "evolucio.experiments", "evolucio.analysis",
+    "evolucio.visualization", "evolucio.cli",
+    "alembic", "sqlalchemy", "psycopg", "psycopg2", "mlflow", "polars", "pyarrow",
+    "zarr", "matplotlib", "PIL", "imageio", "fastapi", "uvicorn", "typer",
+]
 
 [[tool.importlinter.contracts]]
-name = "Core must not depend on host configuration"
-type = "forbidden"
-source_modules = ["evolucio.core"]
-forbidden_modules = ["evolucio.config"]
-
-[[tool.importlinter.contracts]]
-name = "Core must not depend on host runtime"
-type = "forbidden"
-source_modules = ["evolucio.core"]
-forbidden_modules = ["evolucio.runtime"]
-
-[[tool.importlinter.contracts]]
-name = "Host DTOs must be independent of simulation and device libraries"
+name = "Host DTOs cannot reach the core or device libraries"
 type = "forbidden"
 source_modules = ["evolucio.host"]
-forbidden_modules = ["evolucio.core", "evolucio.runtime", "jax", "equinox"]
+forbidden_modules = ["evolucio.core", "jax", "jaxlib", "equinox"]
 
 [[tool.importlinter.contracts]]
-name = "Core must not depend on host DTOs"
+name = "Core cannot depend on host DTOs"
 type = "forbidden"
 source_modules = ["evolucio.core"]
 forbidden_modules = ["evolucio.host"]
 
 [[tool.importlinter.contracts]]
-name = "Core must not depend on experimental orchestration"
-type = "forbidden"
-source_modules = ["evolucio.core"]
-forbidden_modules = ["evolucio.experiments"]
+name = "Pure configuration cannot reach execution or services"
+type = "layers"
+containers = ["evolucio.config"]
+layers = ["compile", "errors : freeze : io : models : schema : versions"]
+exhaustive = true
 
 [[tool.importlinter.contracts]]
-name = "Core must not depend on persistence"
+name = "Pure configuration modules cannot reach the core or device libraries"
 type = "forbidden"
-source_modules = ["evolucio.core"]
-forbidden_modules = ["evolucio.persistence"]
+source_modules = [
+    "evolucio.config.errors", "evolucio.config.freeze", "evolucio.config.io",
+    "evolucio.config.models", "evolucio.config.schema", "evolucio.config.versions",
+]
+forbidden_modules = ["evolucio.core", "evolucio.host", "jax", "jaxlib", "equinox"]
 
 [[tool.importlinter.contracts]]
-name = "Local artifacts must not import device libraries"
+name = "Configuration and computational runtime cannot reach infrastructure"
 type = "forbidden"
-source_modules = ["evolucio.persistence.local.artifacts"]
-forbidden_modules = ["jax", "equinox", "evolucio.core"]
+source_modules = [
+    "evolucio.config", "evolucio.runtime._host_validation", "evolucio.runtime.benchmark",
+    "evolucio.runtime.diagnostics", "evolucio.runtime.dto_conversion",
+    "evolucio.runtime.initialization", "evolucio.runtime.modes", "evolucio.runtime.runner",
+    "evolucio.runtime.schema", "evolucio.runtime.snapshot", "evolucio.runtime.stop_control",
+    "evolucio.runtime.types",
+]
+forbidden_modules = [
+    "evolucio.runtime.recorded_run", "evolucio.runtime.capture_runner",
+    "evolucio.runtime.analysis_capture", "evolucio.persistence", "evolucio.tracking",
+    "evolucio.recovery", "evolucio.experiments", "evolucio.analysis",
+    "evolucio.visualization", "evolucio.cli",
+    "alembic", "sqlalchemy", "psycopg", "psycopg2", "mlflow", "polars", "pyarrow",
+    "zarr", "matplotlib", "PIL", "imageio", "fastapi", "uvicorn", "typer",
+]
 
 [[tool.importlinter.contracts]]
-name = "Parquet must use host DTOs only"
+name = "Persistence cannot reach consumers or the simulation runtime"
 type = "forbidden"
-source_modules = ["evolucio.persistence.parquet.frames", "evolucio.persistence.parquet.schemas"]
-forbidden_modules = ["evolucio.core", "evolucio.runtime", "jax", "equinox"]
+source_modules = ["evolucio.persistence"]
+forbidden_modules = [
+    "evolucio.analysis", "evolucio.visualization", "evolucio.cli", "evolucio.runtime",
+    "evolucio.recovery", "evolucio.experiments", "matplotlib", "PIL",
+]
+# The legacy validation entry point composes tracking; its implementation must still
+# satisfy these same consumer boundaries, including via tracking.
 
 [[tool.importlinter.contracts]]
-name = "Host DTOs must not depend on persistence"
+name = "Data adapters cannot reach service validation composition"
 type = "forbidden"
-source_modules = ["evolucio.host"]
-forbidden_modules = ["evolucio.persistence"]
+source_modules = [
+    "evolucio.persistence.local", "evolucio.persistence.parquet", "evolucio.persistence.zarr",
+    "evolucio.persistence.genomes", "evolucio.persistence.postgres", "evolucio.persistence.loaders",
+    "evolucio.persistence.validation.evaluate", "evolucio.persistence.validation.captures",
+    "evolucio.persistence.validation.recovery", "evolucio.persistence.validation.scientific",
+    "evolucio.persistence.validation.structural", "evolucio.persistence.validation.types",
+]
+forbidden_modules = ["evolucio.persistence.validation.runner", "evolucio.tracking", "mlflow"]
 
 [[tool.importlinter.contracts]]
-name = "Zarr analytical snapshots and scheduling must not import device libraries"
+name = "Tracking cannot reach application consumers or remote validation composition"
 type = "forbidden"
-source_modules = ["evolucio.persistence.zarr.snapshot", "evolucio.persistence.zarr.schedule", "evolucio.persistence.zarr.schemas"]
-forbidden_modules = ["jax", "equinox", "evolucio.core"]
-allow_indirect_imports = true
+source_modules = ["evolucio.tracking"]
+forbidden_modules = [
+    "evolucio.runtime", "evolucio.recovery", "evolucio.experiments", "evolucio.analysis",
+    "evolucio.visualization", "evolucio.cli", "evolucio.persistence.validation.runner",
+]
 
 [[tool.importlinter.contracts]]
-name = "Simulation layers must not depend on visualization"
+name = "Read-only analysis and visualization cannot reach execution, tracking or CLI"
 type = "forbidden"
-source_modules = ["evolucio.core", "evolucio.config", "evolucio.runtime", "evolucio.host"]
-forbidden_modules = ["evolucio.visualization", "matplotlib", "PIL"]
+source_modules = ["evolucio.analysis", "evolucio.visualization"]
+forbidden_modules = [
+    "evolucio.runtime.initialization", "evolucio.runtime.runner", "evolucio.runtime.modes",
+    "evolucio.runtime.benchmark", "evolucio.runtime.diagnostics", "evolucio.runtime.recorded_run",
+    "evolucio.runtime.capture_runner", "evolucio.runtime.analysis_capture",
+    "evolucio.recovery", "evolucio.tracking", "evolucio.experiments.batch",
+    "evolucio.experiments.design", "evolucio.cli", "evolucio.persistence.validation.runner",
+]
+
+[[tool.importlinter.contracts]]
+name = "Visualizers and analysis share schemas without importing the simulation engine"
+type = "forbidden"
+source_modules = ["evolucio.analysis", "evolucio.visualization"]
+forbidden_modules = ["evolucio.core.simulation.step", "evolucio.core.simulation.chunk"]
+
+[[tool.importlinter.contracts]]
+name = "Analysis cannot reach visualization"
+type = "forbidden"
+source_modules = ["evolucio.analysis"]
+forbidden_modules = ["evolucio.visualization", "matplotlib", "PIL", "imageio"]
+
+[[tool.importlinter.contracts]]
+name = "Headless orchestration cannot reach renderers or CLI"
+type = "forbidden"
+source_modules = ["evolucio.experiments", "evolucio.recovery", "evolucio.runtime.recorded_run", "evolucio.runtime.capture_runner", "evolucio.runtime.analysis_capture"]
+forbidden_modules = ["evolucio.visualization", "evolucio.cli", "matplotlib", "PIL", "imageio"]
+
+[[tool.importlinter.contracts]]
+name = "Recorded-run composition is below batch execution and recovery"
+type = "forbidden"
+source_modules = ["evolucio.runtime.recorded_run", "evolucio.runtime.capture_runner", "evolucio.runtime.analysis_capture"]
+forbidden_modules = ["evolucio.experiments.batch", "evolucio.experiments.design", "evolucio.recovery", "evolucio.tracking"]
+
+[[tool.importlinter.contracts]]
+name = "Batch execution and recovery are independent"
+type = "independence"
+modules = ["evolucio.experiments", "evolucio.recovery"]
+
+[[tool.importlinter.contracts]]
+name = "Core simulation coordinates the components that it consumes"
+type = "layers"
+containers = ["evolucio.core"]
+layers = ["simulation", "metrics", "evolution"]
+
+[[tool.importlinter.contracts]]
+name = "Genomes and neural policies cannot reach environment or global metrics"
+type = "forbidden"
+source_modules = ["evolucio.core.policy", "evolucio.core.evolution.mutation"]
+forbidden_modules = ["evolucio.core.world", "evolucio.core.metrics", "evolucio.core.simulation"]
+
+[[tool.importlinter.contracts]]
+name = "Environment cannot reach reproduction, policy execution or global metrics"
+type = "forbidden"
+source_modules = ["evolucio.core.world"]
+forbidden_modules = [
+    "evolucio.core.evolution.reproduction", "evolucio.core.policy.infer",
+    "evolucio.core.metrics", "evolucio.core.simulation",
+]
+
+[[tool.importlinter.contracts]]
+name = "Local artifacts, Parquet DTOs and Zarr snapshots cannot reach device libraries"
+type = "forbidden"
+source_modules = [
+    "evolucio.persistence.local.artifacts", "evolucio.persistence.parquet.frames",
+    "evolucio.persistence.parquet.schemas", "evolucio.persistence.zarr.snapshot",
+    "evolucio.persistence.zarr.schedule", "evolucio.persistence.zarr.schemas",
+]
+forbidden_modules = ["evolucio.core", "evolucio.runtime", "jax", "jaxlib", "equinox"]
+
+[[tool.importlinter.contracts]]
+name = "Runtime composition can call computational runtime"
+type = "layers"
+containers = ["evolucio.runtime"]
+layers = [
+    "recorded_run",
+    "analysis_capture | capture_runner",
+    "_host_validation : benchmark : diagnostics : dto_conversion : initialization : modes : runner : schema : snapshot : stop_control : types",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+name = "Service validation composes persisted checks"
+type = "layers"
+containers = ["evolucio.persistence.validation"]
+layers = ["runner", "captures : evaluate : recovery : scientific : structural : types"]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+name = "Experiment specifications are independent of execution and analysis"
+type = "forbidden"
+source_modules = [
+    "evolucio.experiments.config_diff", "evolucio.experiments.design_spec",
+    "evolucio.experiments.preflight", "evolucio.experiments.seeds", "evolucio.experiments.types",
+]
+forbidden_modules = [
+    "evolucio.experiments.batch", "evolucio.experiments.design", "evolucio.analysis",
+    "evolucio.runtime.modes", "evolucio.runtime.runner", "evolucio.runtime.recorded_run",
+    "evolucio.persistence", "evolucio.tracking", "evolucio.recovery",
+]
+
+[[tool.importlinter.contracts]]
+name = "Package markers cannot introduce application dependencies"
+type = "forbidden"
+source_modules = [
+    "evolucio", "evolucio.persistence", "evolucio.persistence.validation",
+    "evolucio.recovery", "evolucio.tracking", "evolucio.analysis", "evolucio.cli",
+]
+forbidden_modules = ["evolucio.**", "jax", "equinox", "mlflow", "polars", "zarr", "matplotlib"]
+as_packages = false
+
+[[tool.importlinter.contracts]]
+name = "Configuration cannot depend on the runtime"
+type = "forbidden"
+source_modules = ["evolucio.config"]
+forbidden_modules = ["evolucio.runtime"]

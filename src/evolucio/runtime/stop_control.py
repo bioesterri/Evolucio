@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from threading import current_thread, main_thread
 from types import FrameType
 
-from evolucio.persistence.local.manifest import utc_now
+from evolucio.host.timestamps import utc_now
 
 
 class StopController:

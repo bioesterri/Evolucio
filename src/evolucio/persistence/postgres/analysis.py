@@ -8,9 +8,14 @@ from uuid import UUID
 import polars as pl
 from sqlalchemy import insert
 
-from evolucio.analysis.summaries import AGENT_SCHEMA, AGENTS_PATH, LINEAGE_SCHEMA, LINEAGES_PATH
 from evolucio.persistence.genomes import GenomeHighlightReason, read_genome_index
 from evolucio.persistence.local.artifacts import artifact_path
+from evolucio.persistence.parquet.lifecycle import (
+    AGENT_SCHEMA,
+    AGENTS_PATH,
+    LINEAGE_SCHEMA,
+    LINEAGES_PATH,
+)
 
 from .errors import RegistryIntegrityError
 from .models import (

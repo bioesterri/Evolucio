@@ -1,21 +1,7 @@
 """Host runtime API for exact, streamed simulation runs."""
 
-from importlib import import_module
 from typing import TYPE_CHECKING
 
-from .modes import (
-    BenchmarkResult,
-    DebugFailure,
-    DebugStepDiagnostic,
-    InvariantDiagnostic,
-    ModeRunResult,
-    RunDiagnosticError,
-    RunMode,
-    RunModePolicy,
-    SmokeReport,
-    get_mode_policy,
-    run_with_mode,
-)
 from .types import ChunkConsumer, HostChunkBatch, RunPlan, RunRuntimeResult
 
 if TYPE_CHECKING:
@@ -25,6 +11,19 @@ if TYPE_CHECKING:
         death_events_to_dtos,
         host_chunk_batch_to_dto,
         metrics_to_dtos,
+    )
+    from .modes import (
+        BenchmarkResult,
+        DebugFailure,
+        DebugStepDiagnostic,
+        InvariantDiagnostic,
+        ModeRunResult,
+        RunDiagnosticError,
+        RunMode,
+        RunModePolicy,
+        SmokeReport,
+        get_mode_policy,
+        run_with_mode,
     )
     from .runner import run_simulation
     from .schema import (
@@ -38,6 +37,22 @@ if TYPE_CHECKING:
 
 
 _EXPORT_MODULES = {
+    **dict.fromkeys(
+        (
+            "BenchmarkResult",
+            "DebugFailure",
+            "DebugStepDiagnostic",
+            "InvariantDiagnostic",
+            "ModeRunResult",
+            "RunDiagnosticError",
+            "RunMode",
+            "RunModePolicy",
+            "SmokeReport",
+            "get_mode_policy",
+            "run_with_mode",
+        ),
+        ".modes",
+    ),
     **dict.fromkeys(
         (
             "DTOChunkConsumer",
@@ -65,9 +80,20 @@ _EXPORT_MODULES = {
 
 def __getattr__(name: str) -> object:
     """Keep execution plans usable without initializing a device backend."""
-    if name in _EXPORT_MODULES:
-        return getattr(import_module(_EXPORT_MODULES[name], __name__), name)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    module_name = _EXPORT_MODULES.get(name)
+    if module_name == ".dto_conversion":
+        from . import dto_conversion as module
+    elif module_name == ".schema":
+        from . import schema as module
+    elif module_name == ".modes":
+        from . import modes as module
+    elif module_name == ".runner":
+        from . import runner as module
+    elif module_name == ".snapshot":
+        from . import snapshot as module
+    else:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(module, name)
 
 
 __all__ = [

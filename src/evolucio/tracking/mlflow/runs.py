@@ -42,7 +42,7 @@ def build_tags(
         values["error.type"] = manifest.error.error_type
         values["error.step"] = manifest.error.step
     if run_dir is not None:
-        from evolucio.recovery.provenance import read_provenance
+        from evolucio.persistence.local.recovery_provenance import read_provenance
 
         recovery = read_provenance(run_dir, manifest)
         if recovery is not None:

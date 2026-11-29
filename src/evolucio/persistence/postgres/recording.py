@@ -6,10 +6,10 @@ from contextlib import contextmanager
 from datetime import datetime
 from uuid import UUID
 
-from evolucio.analysis.summaries import AGENTS_PATH
+from evolucio.host.run_summary import RunSummary
 from evolucio.persistence.local import LocalRunRecorder, RunManifest
-from evolucio.recovery.provenance import read_provenance
-from evolucio.runtime.recorded_run import RunSummary
+from evolucio.persistence.local.recovery_provenance import read_provenance
+from evolucio.persistence.parquet.lifecycle import AGENTS_PATH
 
 from .errors import RegistryIntegrityError
 from .reconcile import verified_run_indexes

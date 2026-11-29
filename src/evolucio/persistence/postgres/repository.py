@@ -19,8 +19,8 @@ from evolucio.persistence.local.artifacts import (
 )
 from evolucio.persistence.local.exclusion import AnalysisExclusion
 from evolucio.persistence.local.manifest import RunManifest, RunStatus
+from evolucio.persistence.local.recovery_provenance import RecoveryProvenance
 from evolucio.persistence.parquet.index import INDEX_PATH as PARQUET_INDEX_PATH
-from evolucio.recovery.provenance import RecoveryProvenance
 
 from .errors import (
     ArtifactIndexConflictError,

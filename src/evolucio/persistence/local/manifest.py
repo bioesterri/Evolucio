@@ -4,7 +4,7 @@
 
 import json
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
+from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
 from typing import ClassVar, cast
@@ -12,8 +12,9 @@ from uuid import UUID
 
 from pydantic import ConfigDict, TypeAdapter, ValidationError
 
-from evolucio.runtime.modes import RunMode
-from evolucio.runtime.types import RunPlan
+from evolucio.host.run_mode import RunMode
+from evolucio.host.run_plan import RunPlan
+from evolucio.host.timestamps import utc_now as utc_now
 
 from .artifacts import ArtifactRecord, validate_relative_path, validate_sha256
 from .schema import RUN_MANIFEST_SCHEMA_NAME, RUN_MANIFEST_SCHEMA_VERSION
@@ -36,10 +37,6 @@ def validate_run_id(value: str) -> str:
     if str(UUID(value)) != value:
         raise ValueError("run_id must be a canonical UUID string")
     return value
-
-
-def utc_now() -> str:
-    return datetime.now(UTC).isoformat(timespec="microseconds").replace("+00:00", "Z")
 
 
 def _timestamp(value: str) -> datetime:

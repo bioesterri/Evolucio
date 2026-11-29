@@ -16,7 +16,7 @@ from evolucio.core.state import WorldState
 from evolucio.core.types import Array
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import WorldCoreConfig
+    from evolucio.core.config import WorldCoreConfig
 
 
 def _initialize_patches(config: WorldCoreConfig, key: Array) -> Array:

@@ -13,7 +13,7 @@ from uuid import UUID
 from evolucio.analysis.types import Coverage
 from evolucio.analysis.windows import AnalysisRun, validated
 from evolucio.experiments.config_diff import configuration_group_hash
-from evolucio.experiments.design import ExperimentDesign, ResolvedDesign, plan_payload
+from evolucio.experiments.design_spec import ExperimentDesign, ResolvedDesign, plan_payload
 from evolucio.persistence.loaders.run_data import open_run, registered_run_path
 from evolucio.persistence.local.exclusion import read_exclusion
 from evolucio.persistence.local.manifest import RunStatus

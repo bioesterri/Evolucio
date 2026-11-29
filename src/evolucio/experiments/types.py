@@ -8,8 +8,9 @@ from enum import StrEnum
 from pathlib import Path
 
 from evolucio.config.errors import ConfigError
-from evolucio.runtime.modes import RunMode
-from evolucio.runtime.types import ChunkConsumer, RunPlan
+from evolucio.host.run_mode import RunMode
+from evolucio.host.run_plan import RunPlan
+from evolucio.runtime.types import ChunkConsumer
 
 from .seeds import SeedSet
 

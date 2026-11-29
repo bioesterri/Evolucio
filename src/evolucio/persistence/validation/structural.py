@@ -2,7 +2,10 @@
 
 import polars as pl
 
-from evolucio.analysis.summaries import (
+from evolucio.persistence.loaders.errors import DataConsistencyError, DataSchemaError
+from evolucio.persistence.loaders.run_data import RunData
+from evolucio.persistence.local.artifacts import artifact_path
+from evolucio.persistence.parquet.lifecycle import (
     AGENT_SCHEMA,
     AGENTS_PATH,
     FOUNDER_SCHEMA,
@@ -10,9 +13,6 @@ from evolucio.analysis.summaries import (
     LINEAGE_SCHEMA,
     LINEAGES_PATH,
 )
-from evolucio.persistence.loaders.errors import DataConsistencyError, DataSchemaError
-from evolucio.persistence.loaders.run_data import RunData
-from evolucio.persistence.local.artifacts import artifact_path
 from evolucio.persistence.parquet.schemas import SCHEMAS
 
 from .scientific import row_count

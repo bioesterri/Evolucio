@@ -29,7 +29,10 @@ Abans de començar una implementació, Codex ha de llegir l'arquitectura tècnic
 ## Regles arquitectòniques permanents
 
 - El nucli és funcional, pur i sense efectes laterals.
-- `core` no pot dependre de persistència, anàlisi, visualització, CLI ni infraestructura.
+- Respecta la [matriu de dependències i els contractes d'arquitectura](docs/reference/architecture_boundaries.md).
+- El nucli i el runtime computacional queden aïllats de persistència, tracking, recuperació, anàlisi, visualització, CLI i infraestructura. Els DTOs host queden aïllats de JAX i Equinox.
+- Les dependències sota `TYPE_CHECKING`, condicionals i locals compten. Fes explícits els imports de les reexportacions i mantén els efectes laterals en operacions sol·licitades de manera explícita.
+- La configuració host pura és independent del nucli. `config.compile` adapta la configuració host als contractes científics de `core.config`.
 - Els agents es representen amb arrays poblacionals, no amb objectes Python mutables per individu.
 - La població utilitza capacitat fixa i màscares.
 - Les formes dels arrays no poden dependre de la població viva.
@@ -72,6 +75,8 @@ Abans de començar una implementació, Codex ha de llegir l'arquitectura tècnic
   uv run ruff format --check .
   uv run pyright
   uv run lint-imports
+  uv run pytest tests/architecture -v
+  bash tests/architecture/check_minimal_install.sh
   uv run coverage erase
   uv run coverage run -m pytest
   uv run coverage report
@@ -108,4 +113,4 @@ Una revisió ha de detectar especialment:
 
 - Tot canvi d’esquema ha d’actualitzar la versió quan correspongui i mai no pot reinterpretar versions antigues.
 - Els hashes es calculen sobre configuració canònica validada; no s’admeten variables d’entorn ni fallbacks silenciosos.
-- Una configuració congelada no es modifica i la configuració host no pot importar JAX.
+- Una configuració congelada no es modifica i la configuració host pura no pot importar JAX.

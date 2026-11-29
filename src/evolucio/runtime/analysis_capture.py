@@ -10,19 +10,6 @@ import jax
 import numpy as np
 import polars as pl
 
-from evolucio.analysis.summaries import (
-    AGENT_SUMMARY_SCHEMA_NAME,
-    AGENTS_PATH,
-    ANALYSIS_SUMMARY_SCHEMA_VERSION,
-    FOUNDER_SCHEMA,
-    FOUNDERS_PATH,
-    LINEAGE_SUMMARY_SCHEMA_NAME,
-    LINEAGES_PATH,
-    SURVIVOR_SCHEMA,
-    build_agent_summaries,
-    build_lineage_summaries,
-    select_final_representatives,
-)
 from evolucio.core.ids import NULL_ID
 from evolucio.core.policy.batch import policy_at
 from evolucio.persistence.genomes import (
@@ -39,6 +26,19 @@ from evolucio.persistence.genomes import (
 from evolucio.persistence.local.artifacts import artifact_path, sha256_file
 from evolucio.persistence.local.manifest import load_run_manifest
 from evolucio.persistence.parquet.index import INDEX_PATH as TELEMETRY_INDEX_PATH
+from evolucio.persistence.parquet.lifecycle import (
+    AGENT_SUMMARY_SCHEMA_NAME,
+    AGENTS_PATH,
+    ANALYSIS_SUMMARY_SCHEMA_VERSION,
+    FOUNDER_SCHEMA,
+    FOUNDERS_PATH,
+    LINEAGE_SUMMARY_SCHEMA_NAME,
+    LINEAGES_PATH,
+    SURVIVOR_SCHEMA,
+    build_agent_summaries,
+    build_lineage_summaries,
+    select_final_representatives,
+)
 from evolucio.persistence.parquet.reader import scan_births, scan_deaths
 from evolucio.persistence.parquet.verify import verify_parquet_datasets
 

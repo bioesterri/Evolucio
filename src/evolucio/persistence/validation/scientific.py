@@ -6,13 +6,6 @@ from math import isclose
 import numpy as np
 import polars as pl
 
-from evolucio.analysis.summaries import (
-    AGENTS_PATH,
-    LINEAGES_PATH,
-    SURVIVOR_SCHEMA,
-    build_agent_summaries,
-    build_lineage_summaries,
-)
 from evolucio.core.codes import DeathCauseCode
 from evolucio.core.metrics.events import DeathPhaseCode
 from evolucio.core.metrics.schema import METRICS_SCHEMA_DIGEST
@@ -20,6 +13,13 @@ from evolucio.core.simulation.schema import SIMULATION_STEP_SCHEMA_DIGEST
 from evolucio.persistence.genomes import GenomeHighlightReason
 from evolucio.persistence.loaders.errors import DataSchemaError
 from evolucio.persistence.loaders.run_data import RunData
+from evolucio.persistence.parquet.lifecycle import (
+    AGENTS_PATH,
+    LINEAGES_PATH,
+    SURVIVOR_SCHEMA,
+    build_agent_summaries,
+    build_lineage_summaries,
+)
 from evolucio.persistence.parquet.schemas import DEATH_CAUSE_COLUMNS, GENEALOGY_COLUMNS
 from evolucio.persistence.zarr.checkpoint import read_checkpoint_arrays
 

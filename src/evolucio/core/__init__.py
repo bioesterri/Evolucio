@@ -1,8 +1,5 @@
 """Stable public vocabulary for the functional simulation core."""
 
-from importlib import import_module
-from typing import Final
-
 from .codes import (
     ACTION_COUNT,
     DEATH_CAUSE_COUNT,
@@ -22,26 +19,29 @@ from .dtypes import (
 )
 from .types import AgentId, Array, GenomeId, LineageId, Shape, StepIndex
 
-_LAZY_EXPORTS: Final = {
-    "FIRST_ID": "evolucio.core.ids",
-    "MAX_NEXT_ID": "evolucio.core.ids",
-    "NULL_ID": "evolucio.core.ids",
-    "allocate_agent_ids": "evolucio.core.ids",
-    "allocate_genome_ids": "evolucio.core.ids",
-    "allocate_ids": "evolucio.core.ids",
-    "IdCounters": "evolucio.core.state",
-    "PopulationState": "evolucio.core.state",
-    "SimulationState": "evolucio.core.state",
-    "WorldState": "evolucio.core.state",
-    "create_id_counters": "evolucio.core.ids",
-    "PRNG_IMPLEMENTATION": "evolucio.core.rng",
-    "RngState": "evolucio.core.rng",
-    "advance_rng": "evolucio.core.rng",
-    "create_rng_state": "evolucio.core.rng",
-    "derive_entity_keys": "evolucio.core.rng",
-    "derive_indexed_key": "evolucio.core.rng",
-    "derive_stream_key": "evolucio.core.rng",
-}
+_ID_EXPORTS = frozenset(
+    [
+        "FIRST_ID",
+        "MAX_NEXT_ID",
+        "NULL_ID",
+        "allocate_agent_ids",
+        "allocate_genome_ids",
+        "allocate_ids",
+        "create_id_counters",
+    ]
+)
+_STATE_EXPORTS = frozenset(["IdCounters", "PopulationState", "SimulationState", "WorldState"])
+_RNG_EXPORTS = frozenset(
+    [
+        "PRNG_IMPLEMENTATION",
+        "RngState",
+        "advance_rng",
+        "create_rng_state",
+        "derive_entity_keys",
+        "derive_indexed_key",
+        "derive_stream_key",
+    ]
+)
 
 __all__ = [
     "ACTION_COUNT",
@@ -68,14 +68,14 @@ __all__ = [
 
 def __getattr__(name: str) -> object:
     """Resolve later core symbols lazily when their modules are present."""
-    module_name = _LAZY_EXPORTS.get(name)
-    if module_name is None and name.startswith("allocate_"):
-        module_name = "evolucio.core.ids"
-    if module_name is None and name.startswith("derive_"):
-        module_name = "evolucio.core.rng"
-    if module_name is None:
+    if name in _ID_EXPORTS or name.startswith("allocate_"):
+        from . import ids as module
+    elif name in _RNG_EXPORTS or name.startswith("derive_"):
+        from . import rng as module
+    elif name in _STATE_EXPORTS:
+        from . import state as module
+    else:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    module = import_module(module_name)
     value = getattr(module, name)
     globals()[name] = value
     return value

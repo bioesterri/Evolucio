@@ -7,9 +7,9 @@ from uuid import uuid4
 
 from evolucio.config import ExperimentConfig, freeze_config, serialize_config
 from evolucio.config.versions import CONFIG_SCHEMA_VERSION
+from evolucio.host.run_mode import RunMode
+from evolucio.host.run_plan import RunPlan
 from evolucio.host.schema import HOST_DTO_SCHEMA_DIGEST
-from evolucio.runtime.modes import RunMode
-from evolucio.runtime.types import RunPlan
 
 from . import version_info
 from .artifacts import (

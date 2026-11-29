@@ -1,6 +1,5 @@
 """Local checkpoints and analytical snapshots; device APIs are imported explicitly."""
 
-from importlib import import_module
 from typing import TYPE_CHECKING
 
 from .schemas import ZarrCapturePolicy
@@ -30,9 +29,20 @@ _MODULES = {
 
 
 def __getattr__(name: str) -> object:
-    if name in _MODULES:
-        return getattr(import_module(_MODULES[name], __name__), name)
-    raise AttributeError(name)
+    module_name = _MODULES.get(name)
+    if module_name == ".checkpoint":
+        from . import checkpoint as module
+    elif module_name == ".index":
+        from . import index as module
+    elif module_name == ".integrity":
+        from . import integrity as module
+    elif module_name == ".snapshot":
+        from . import snapshot as module
+    elif module_name == ".storage":
+        from . import storage as module
+    else:
+        raise AttributeError(name)
+    return getattr(module, name)
 
 
 __all__ = [

@@ -7,13 +7,6 @@ from uuid import UUID
 
 import polars as pl
 
-from evolucio.analysis.summaries import (
-    AGENT_SUMMARY_SCHEMA_NAME,
-    AGENTS_PATH,
-    FOUNDERS_PATH,
-    LINEAGE_SUMMARY_SCHEMA_NAME,
-    LINEAGES_PATH,
-)
 from evolucio.config import ExperimentConfig
 from evolucio.config.errors import ConfigError
 from evolucio.host import SimulationSnapshotDTO
@@ -28,12 +21,23 @@ from evolucio.persistence.genomes import (
 )
 from evolucio.persistence.local.artifacts import artifact_path
 from evolucio.persistence.local.manifest import RunManifest, RunStatus
+from evolucio.persistence.local.recovery_provenance import (
+    PROVENANCE_PATH,
+    RecoveryProvenance,
+    read_provenance,
+)
 from evolucio.persistence.parquet.index import INDEX_PATH as PARQUET_PATH
 from evolucio.persistence.parquet.index import DatasetIndex
+from evolucio.persistence.parquet.lifecycle import (
+    AGENT_SUMMARY_SCHEMA_NAME,
+    AGENTS_PATH,
+    FOUNDERS_PATH,
+    LINEAGE_SUMMARY_SCHEMA_NAME,
+    LINEAGES_PATH,
+)
 from evolucio.persistence.validation.types import ValidationLevel
 from evolucio.persistence.zarr.index import INDEX_PATH as ZARR_PATH
 from evolucio.persistence.zarr.index import CheckpointRecord, SnapshotRecord, ZarrIndex
-from evolucio.recovery.provenance import PROVENANCE_PATH, RecoveryProvenance, read_provenance
 
 from .dispatch import load_versioned
 from .errors import DataSchemaError, MissingArtifactError, RunDataCompatibilityError
@@ -271,7 +275,7 @@ def open_run(
     validation_level: ValidationLevel = ValidationLevel.METADATA,
     allow_partial: bool = False,
 ) -> RunData:
-    from evolucio.persistence.validation.runner import evaluate_run
+    from evolucio.persistence.validation.evaluate import evaluate_run
 
     data, report, error = evaluate_run(
         run_dir, validation_level=validation_level, allow_partial=allow_partial
