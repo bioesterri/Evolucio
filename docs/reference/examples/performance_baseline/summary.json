@@ -1,0 +1,112 @@
+{
+  "compilation_measurement": "lower_and_compile_or_cache_lookup_then_first_execution",
+  "compilation_seconds": 17.32094600900018,
+  "compilation_seconds_by_chunk": {
+    "1": 8.244636301000355,
+    "3": 9.076309707999826
+  },
+  "core_event_counts": "untimed_replay",
+  "device_executable_memory_bytes_by_chunk": {
+    "1": {
+      "aliases": 0,
+      "arguments": 209737,
+      "outputs": 226178,
+      "temporary": 1097344
+    },
+    "3": {
+      "aliases": 0,
+      "arguments": 209737,
+      "outputs": 257652,
+      "temporary": 1122696
+    }
+  },
+  "device_memory": {
+    "bytes_in_use": {
+      "availability": "unavailable",
+      "value": null
+    },
+    "bytes_limit": {
+      "availability": "unavailable",
+      "value": null
+    },
+    "peak_bytes_in_use": {
+      "availability": "unavailable",
+      "value": null
+    },
+    "pool_bytes": {
+      "availability": "unavailable",
+      "value": null
+    }
+  },
+  "first_dispatch_seconds_by_chunk": {
+    "1": 0.004360380000434816,
+    "3": 0.0142467059995397
+  },
+  "host_rss_bytes": {
+    "after_execution": 538243072,
+    "after_finalization": 543199232,
+    "after_initialization": 313131008,
+    "before": 147959808,
+    "peak": 543199232
+  },
+  "host_rss_sampling_seconds": 0.01,
+  "initialization_seconds": 4.854801839999709,
+  "schema_version": 1,
+  "statistics": {
+    "capacity_slot_steps_per_second": {
+      "iqr": 2027.4370468675043,
+      "max": 55705.40544741323,
+      "mean": 54094.46750282651,
+      "median": 54927.46570738811,
+      "min": 51650.53135367822,
+      "population_stddev": 1757.0648793964992
+    },
+    "capture_boundary_seconds": null,
+    "execution_seconds": {
+      "iqr": 0.0005021490005674423,
+      "max": 0.016771274000348058,
+      "mean": 0.016151938667462673,
+      "median": 0.01591756600282679,
+      "min": 0.015766975999213173,
+      "population_stddev": 0.0004422303534111868
+    },
+    "finalization_seconds": null,
+    "live_agent_steps_per_second": {
+      "iqr": 1154.0099262303884,
+      "max": 31707.31783279101,
+      "mean": 30790.37770808206,
+      "median": 31264.51731112493,
+      "min": 29399.297980330237,
+      "population_stddev": 1000.1150541207751
+    },
+    "persistence_seconds": null,
+    "serialization_seconds": null,
+    "steps_per_second": {
+      "iqr": 15.839351928652377,
+      "max": 435.19848005791584,
+      "mean": 422.6130273658321,
+      "median": 429.1208258389696,
+      "min": 403.5197762006111,
+      "population_stddev": 13.72706937028515
+    },
+    "total_artifact_bytes": {
+      "iqr": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "population_stddev": 0.0
+    },
+    "total_wall_seconds": {
+      "iqr": 0.0006313690000752104,
+      "max": 0.017347352999422583,
+      "mean": 0.01658146333284094,
+      "median": 0.016312421999828075,
+      "min": 0.016084614999272162,
+      "population_stddev": 0.0005494932474004119
+    },
+    "transfer_seconds": null
+  },
+  "suite_wall_seconds": 22.358654466999724,
+  "warmup_seconds": 0.009479569000177435
+}

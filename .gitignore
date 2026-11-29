@@ -28,3 +28,6 @@ runs/
 
 # Local derived visualizations
 /visualizations/
+
+# Local benchmark bundles and traces
+/benchmarks/

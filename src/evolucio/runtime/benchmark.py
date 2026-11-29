@@ -23,6 +23,11 @@ if TYPE_CHECKING:
     from .stop_control import StopController
 
 
+def benchmark_chunk_lengths(plan: RunPlan) -> tuple[int, ...]:
+    full_chunks, remainder = divmod(plan.total_steps, plan.chunk_steps)
+    return ((plan.chunk_steps,) if full_chunks else ()) + ((remainder,) if remainder else ())
+
+
 def run_benchmark(
     *,
     state: SimulationState,
@@ -34,9 +39,7 @@ def run_benchmark(
     on_dispatch: Callable[[int, int], None] | None = None,
 ) -> ModeRunResult:
     """Measure host + kernel + required host boundary, without DTO consumers."""
-    full_chunks, remainder = divmod(plan.total_steps, plan.chunk_steps)
-    lengths = ((plan.chunk_steps,) if full_chunks else ()) + ((remainder,) if remainder else ())
-    for length in lengths:
+    for length in benchmark_chunk_lengths(plan):
         if stop_controller is not None and stop_controller.stop_requested:
             break
         warmup = run_chunk(state=state, accumulator=accumulator, config=config, chunk_steps=length)

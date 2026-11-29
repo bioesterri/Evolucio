@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from types import MappingProxyType
 from typing import TYPE_CHECKING
 
@@ -155,6 +156,7 @@ def run_with_mode(
     benchmark_consumer: ChunkConsumer | None = None,
     stop_controller: StopController | None = None,
     on_dispatch: Callable[[int, int], None] | None = None,
+    observe_seconds: Callable[[str, float], None] | None = None,
 ) -> ModeRunResult:
     """Dispatch instrumentation centrally without changing config or horizon."""
     policy = get_mode_policy(mode)
@@ -196,9 +198,12 @@ def run_with_mode(
         )
     from . import run_simulation
 
+    execute: Callable[..., RunRuntimeResult] = run_simulation
+    if observe_seconds is not None:
+        execute = partial(run_simulation, observe_seconds=observe_seconds)
     return ModeRunResult(
         mode=mode,
-        runtime=run_simulation(
+        runtime=execute(
             state=state,
             accumulator=accumulator,
             config=config,

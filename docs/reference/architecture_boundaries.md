@@ -23,10 +23,14 @@ reexportar símbols amb imports locals explícits. Les anotacions que fan servir
 | Visualització | `visualization` | DTOs, loaders, resultats d’anàlisi i Matplotlib/Pillow. |
 | Composició d’execucions | `runtime.recorded_run`, `runtime.capture_runner`, `runtime.analysis_capture`, `experiments.batch`, `experiments.design`, `recovery` | Runtime, configuració, persistència i contractes. La recuperació pot afegir tracking, i els lots i la recuperació poden cridar el runtime amb persistència. |
 | Composició de validació remota | `persistence.validation.runner` | Validador de dades, PostgreSQL i reconciliació de tracking. Manté el punt d’entrada públic. |
+| Orquestració de benchmarks | `benchmarking` | Nucli i runtime per executar, adaptadors locals per mesurar i publicar informes. |
 | Interfície | `cli` | APIs públiques necessàries per a cada ordre. |
 
 ```mermaid
 flowchart TD
+    CLI --> Benchmarks[Benchmarks]
+    Benchmarks --> Runtime
+    Benchmarks --> Recorded
     CLI --> Recovery[Recuperació]
     CLI --> Batch[Execució de lots]
     CLI --> Remote[Validació amb serveis]

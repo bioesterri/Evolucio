@@ -1,0 +1,41 @@
+{
+  "allocator": {
+    "XLA_FLAGS": null,
+    "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": null
+  },
+  "architecture": "x86_64",
+  "backend": "cpu",
+  "cache": {
+    "directory": null,
+    "min_compile_seconds": 1.0,
+    "persistent_enabled": false
+  },
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_quota": "200000 100000",
+  "device_id": 0,
+  "device_kind": "cpu",
+  "equinox_version": "0.13.8",
+  "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+  "git_dirty": false,
+  "host_available_bytes": 7149617152,
+  "host_ram_bytes": 10452459520,
+  "jax_version": "0.7.2",
+  "jaxlib_version": "0.7.2",
+  "logical_cpus": 3,
+  "memory_limit": "8589934592",
+  "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "package_version": "0.1.0.dev0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "precision": {
+    "matmul": null,
+    "x64": false
+  },
+  "python_version": "3.12.14",
+  "report_dependencies": {
+    "numpy": "2.5.1",
+    "polars": "1.44.2",
+    "psutil": "7.2.2"
+  }
+}

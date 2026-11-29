@@ -38,6 +38,9 @@ visualization = [
     "pillow>=11,<13",
     "matplotlib>=3.10,<4",
 ]
+benchmark = [
+    "psutil>=7,<8",
+]
 
 [dependency-groups]
 dev = [
@@ -51,6 +54,7 @@ dev = [
     "pytest>=8.4,<9",
     "ruff>=0.12,<1",
     "sqlalchemy>=2.0,<3",
+    "psutil>=7,<8",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -318,3 +322,19 @@ name = "Configuration cannot depend on the runtime"
 type = "forbidden"
 source_modules = ["evolucio.config"]
 forbidden_modules = ["evolucio.runtime"]
+
+[[tool.importlinter.contracts]]
+name = "Benchmark orchestration cannot reach CLI, renderers or remote tracking"
+type = "forbidden"
+source_modules = ["evolucio.benchmarking"]
+forbidden_modules = ["evolucio.cli", "evolucio.visualization", "evolucio.tracking", "mlflow"]
+
+[[tool.importlinter.contracts]]
+name = "Simulation and infrastructure cannot reach benchmark orchestration"
+type = "forbidden"
+source_modules = [
+    "evolucio.core", "evolucio.config", "evolucio.host", "evolucio.runtime",
+    "evolucio.persistence", "evolucio.tracking", "evolucio.analysis",
+    "evolucio.visualization", "evolucio.experiments", "evolucio.recovery",
+]
+forbidden_modules = ["evolucio.benchmarking"]

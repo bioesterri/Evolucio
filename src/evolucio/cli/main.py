@@ -18,6 +18,7 @@ from . import comparison_commands as comparison_commands
 from .analysis_commands import analysis_app
 from .artifact_commands import artifacts_app
 from .batch_command import batch_app
+from .benchmark_commands import benchmark_app
 from .capture_commands import checkpoint_app, snapshot_app
 from .config_commands import inspect_config, validate_config
 from .data_commands import data_app
@@ -41,6 +42,7 @@ app.add_typer(visualize_app, name="visualize")
 config_app = typer.Typer(help="Validate and inspect normalized configurations.")
 app.add_typer(config_app, name="config")
 app.add_typer(batch_app, name="batch")
+app.add_typer(benchmark_app, name="benchmark")
 app.add_typer(artifacts_app, name="artifacts")
 app.add_typer(genome_app, name="genome")
 app.add_typer(data_app, name="data")

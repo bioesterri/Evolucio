@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import replace
+from time import perf_counter
 from typing import TYPE_CHECKING
 
 from evolucio.persistence.local import LocalRunRecorder
@@ -97,6 +98,7 @@ def run_with_captures(
     stop_controller: StopController | None = None,
     on_dispatch: Callable[[int, int], None] | None = None,
     consumer: ChunkConsumer | None = None,
+    observe_seconds: Callable[[str, float], None] | None = None,
 ) -> ModeRunResult:
     initial_step = int(state.step)
     chunks = 0
@@ -130,6 +132,7 @@ def run_with_captures(
             plan=RunPlan(length, length),
             consumer=reindexed,
             benchmark_consumer=reindexed,
+            observe_seconds=observe_seconds,
         )
         if first is None:
             first = last
@@ -138,7 +141,10 @@ def run_with_captures(
         remaining -= length
         if last.benchmark is not None:
             elapsed += last.benchmark.elapsed_seconds
+        capture_start = perf_counter() if observe_seconds is not None else 0.0
         captures.capture(state, accumulator, final=remaining == 0)
+        if observe_seconds is not None:
+            observe_seconds("capture_boundary", perf_counter() - capture_start)
     if first is None or last is None:
         return ModeRunResult(
             mode, RunRuntimeResult(state, accumulator, initial_step, initial_step, 0, 0)

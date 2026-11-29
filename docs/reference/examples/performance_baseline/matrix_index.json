@@ -1,0 +1,1242 @@
+{
+  "cases": [
+    {
+      "benchmark_id": "76e5d601f6374442b480b7717cc6c6ab",
+      "compilation_seconds": 9.221998347000408,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {
+        "7": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 320600,
+          "temporary": 1122696
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 7259308032,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "7": 0.02160442499916826
+      },
+      "host_rss_bytes": {
+        "after_execution": 469032960,
+        "after_finalization": 473849856,
+        "after_initialization": 312877056,
+        "before": 147943424,
+        "peak": 473849856
+      },
+      "initialization_seconds": 4.825807608000105,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 109347,
+        "chunk_metrics_bytes": 812,
+        "device_payload_bytes": 529465,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 110159,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 110159,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 7,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "chunk7",
+      "warmup_seconds": 0.0156142979994911
+    },
+    {
+      "benchmark_id": "725240b4a20c40038b70f07d4fc00c0b",
+      "compilation_seconds": 18.624763107000035,
+      "compile_signature_hash": "703ed915500ca607c1d76bb0f087a00e40f69290a625c871099c5aa4290febb6",
+      "config_hash": "2a11e3b5c7920156ac97d60e5a7058a21772a321e9bfec4a647b1c8cdde66d78",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 246601,
+          "outputs": 263042,
+          "temporary": 1097344
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 246601,
+          "outputs": 294516,
+          "temporary": 1122696
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 6939348992,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.004368264999357052,
+        "3": 0.013012553999942611
+      },
+      "host_rss_bytes": {
+        "after_execution": 526360576,
+        "after_finalization": 531140608,
+        "after_initialization": 313667584,
+        "before": 147939328,
+        "peak": 531468288
+      },
+      "initialization_seconds": 4.789011697001115,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 540245,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 47211,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 47211,
+        "world_state_bytes": 49152
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "06-small-wide",
+      "warmup_seconds": 0.009111094999752822
+    },
+    {
+      "benchmark_id": "b114256ad3944f3aa5a60ad9bc0963d9",
+      "compilation_seconds": 19.789875315000245,
+      "compile_signature_hash": "5529dd361dde1e5dcce0e57ffd37f1a312f3b8a55eabc2e1302cc6f6905d990e",
+      "config_hash": "33a44c1139d5492a76853762d5b4e913fbdc13e9f7a2aa76dfdf153add8ca0e9",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 1627337,
+          "outputs": 1753090,
+          "temporary": 8750080
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 1627337,
+          "outputs": 2003188,
+          "temporary": 9829128
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": false,
+        "host_available_bytes": 7159390208,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.02718406399981177,
+        "3": 0.07428404900019814
+      },
+      "host_rss_bytes": {
+        "after_execution": 547766272,
+        "after_finalization": 552538112,
+        "after_initialization": 316141568,
+        "before": 147935232,
+        "peak": 552538112
+      },
+      "initialization_seconds": 4.606892383999366,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 374799,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 3629653,
+        "genome_batch_bytes": 1536000,
+        "host_payload_bytes": 375147,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 1048576,
+        "population_state_bytes": 41984,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 375147,
+        "world_state_bytes": 49152
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "03-medium",
+      "warmup_seconds": 0.07932099800018477
+    },
+    {
+      "benchmark_id": "ddc44da204a94d729f72d72dbf86fcaa",
+      "compilation_seconds": 17.32094600900018,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 226178,
+          "temporary": 1097344
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 257652,
+          "temporary": 1122696
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": false,
+        "host_available_bytes": 7149617152,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.004360380000434816,
+        "3": 0.0142467059995397
+      },
+      "host_rss_bytes": {
+        "after_execution": 538243072,
+        "after_finalization": 543199232,
+        "after_initialization": 313131008,
+        "before": 147959808,
+        "peak": 543199232
+      },
+      "initialization_seconds": 4.854801839999709,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 47211,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 47211,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "02-small-dense",
+      "warmup_seconds": 0.009479569000177435
+    },
+    {
+      "benchmark_id": "e1d0ff205d4d42df9de25d126d0bd21c",
+      "compilation_seconds": 18.35711410499971,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "21f9e6021883be99c9c6814fb51e88edffd4c8a5ba57a4d295cda780d6978bc3",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 226178,
+          "temporary": 1097344
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 257652,
+          "temporary": 1122696
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": false,
+        "host_available_bytes": 7146004480,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.007441772000674973,
+        "3": 0.01895735000107379
+      },
+      "host_rss_bytes": {
+        "after_execution": 490811392,
+        "after_finalization": 495616000,
+        "after_initialization": 312950784,
+        "before": 147951616,
+        "peak": 495820800
+      },
+      "initialization_seconds": 5.008109419999528,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 47211,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 47211,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "01-small",
+      "warmup_seconds": 0.025559190999047132
+    },
+    {
+      "benchmark_id": "1ace193ab07040848e68fec545b57a0c",
+      "compilation_seconds": 17.567755160998786,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 226178,
+          "temporary": 1097344
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 209737,
+          "outputs": 257652,
+          "temporary": 1122696
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 7260954624,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.004901803000393556,
+        "3": 0.012980429000890581
+      },
+      "host_rss_bytes": {
+        "after_execution": 518078464,
+        "after_finalization": 523014144,
+        "after_initialization": 312348672,
+        "before": 147931136,
+        "peak": 523014144
+      },
+      "initialization_seconds": 5.028002225000819,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 47211,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 47211,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 13
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "horizon13",
+      "warmup_seconds": 0.010691194998798892
+    },
+    {
+      "benchmark_id": "c5b2421a62f045fba1f5b983c29d722a",
+      "compilation_seconds": null,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {},
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 7239254016,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 9.205226485999447,
+        "3": 8.796988588999739
+      },
+      "host_rss_bytes": {
+        "after_execution": 555978752,
+        "after_finalization": 556154880,
+        "after_initialization": 307871744,
+        "before": 147951616,
+        "peak": 556154880
+      },
+      "initialization_seconds": 4.711544309000601,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 209653,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 274784,
+        "host_telemetry_bytes": 47211,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 17920,
+        "untimed_audit_host_telemetry_bytes": 0,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": true,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "recorded",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": 3,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "recorded",
+      "warmup_seconds": 0.01128316900030768
+    },
+    {
+      "benchmark_id": "0094d34cdc0f404b904270bbda0b865d",
+      "compilation_seconds": null,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {},
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 7246913536,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 8.143290304999027,
+        "3": 8.88263719600036
+      },
+      "host_rss_bytes": {
+        "after_execution": 488013824,
+        "after_finalization": 492933120,
+        "after_initialization": 311148544,
+        "before": 147955712,
+        "peak": 493875200
+      },
+      "initialization_seconds": 4.3704732969999895,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 47211,
+        "host_telemetry_bytes": 47211,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 0,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "runtime",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "runtime",
+      "warmup_seconds": 0.013272206000692677
+    },
+    {
+      "benchmark_id": "00de6bb49a634bb2b0cf28d0f0e49bd4",
+      "compilation_seconds": null,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {},
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 7192326144,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 8.909268876999704,
+        "3": 8.644233412000176
+      },
+      "host_rss_bytes": {
+        "after_execution": 583618560,
+        "after_finalization": 583782400,
+        "after_initialization": 312340480,
+        "before": 147947520,
+        "peak": 583782400
+      },
+      "initialization_seconds": 4.869589897998594,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 209653,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 274784,
+        "host_telemetry_bytes": 47211,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 17920,
+        "untimed_audit_host_telemetry_bytes": 0,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": true,
+        "disable_persistent_cache": true,
+        "metrics_interval": 2,
+        "mode": "recorded",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": 3,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "sampled",
+      "warmup_seconds": 0.011685875000694068
+    },
+    {
+      "benchmark_id": "05b0f455f2db488088c2214f615d0a1e",
+      "compilation_seconds": null,
+      "compile_signature_hash": "4cc40e25b6d0d9c328067a644f984f2b610b78ed052db4dcac473dbfc38bd74a",
+      "config_hash": "5dde8105a9a38c03c19ce38686f906fde17faff1b307bb37decf58ac50fdfc1c",
+      "device_executable_memory_bytes_by_chunk": {},
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "c9825e2b530d51d3965d7ba6a7c283716a0aeff6",
+        "git_dirty": true,
+        "host_available_bytes": 7253897216,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 8.951641617999485,
+        "3": 8.766488389001097
+      },
+      "host_rss_bytes": {
+        "after_execution": 559046656,
+        "after_finalization": 559206400,
+        "after_initialization": 315867136,
+        "before": 147947520,
+        "peak": 559206400
+      },
+      "initialization_seconds": 4.498201689999405,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 209653,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 466517,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 274784,
+        "host_telemetry_bytes": 47211,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 17920,
+        "untimed_audit_host_telemetry_bytes": 0,
+        "world_state_bytes": 12288
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": true,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "recorded",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": 6,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "snapshot6",
+      "warmup_seconds": 0.010871019001569948
+    },
+    {
+      "benchmark_id": "4ae3acad4da74af996913e24ff5a6b2f",
+      "compilation_seconds": 22.788278604999505,
+      "compile_signature_hash": "3c4d3724c83c4c13bf395d7ee7e202f4d7fa856f64daa298dec11695421eb7da",
+      "config_hash": "fbf35740d4f8bae5013ecf0d7715d4f4fe107f5d3040494c6aefc92823b0e68e",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 6508745,
+          "outputs": 7009282,
+          "temporary": 134395648
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 6508745,
+          "outputs": 8008948,
+          "temporary": 153428168
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "ca7a93dd27b4e2d6e5cf805eb08deedb51948575",
+        "git_dirty": true,
+        "host_available_bytes": 6973079552,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.2110966449999978,
+        "3": 0.779365839998718
+      },
+      "host_rss_bytes": {
+        "after_execution": 689459200,
+        "after_finalization": 678801408,
+        "after_initialization": 326615040,
+        "before": 147992576,
+        "peak": 827412480
+      },
+      "initialization_seconds": 6.041819527999905,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 1499151,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 14516821,
+        "genome_batch_bytes": 6144000,
+        "host_payload_bytes": 1499499,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16777216,
+        "population_state_bytes": 167936,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 1499499,
+        "world_state_bytes": 196608
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "04-large",
+      "warmup_seconds": 0.833182977999968
+    },
+    {
+      "benchmark_id": "16c98eb85cff4e57846ef14cdc9d45f5",
+      "compilation_seconds": 18.23883396200108,
+      "compile_signature_hash": "50d00eb8d967dff78fcdcd7a5123c8f84afbd985ae8ded3b91f15c57e64a4688",
+      "config_hash": "8b972e076c81ee01d24574b7d5971396f6e3dcdf87b5b1ad5565c88521caf61f",
+      "device_executable_memory_bytes_by_chunk": {
+        "1": {
+          "aliases": 0,
+          "arguments": 198217,
+          "outputs": 214658,
+          "temporary": 1097344
+        },
+        "3": {
+          "aliases": 0,
+          "arguments": 198217,
+          "outputs": 246132,
+          "temporary": 1122696
+        }
+      },
+      "environment": {
+        "allocator": {
+          "XLA_FLAGS": null,
+          "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+          "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+          "XLA_PYTHON_CLIENT_PREALLOCATE": null
+        },
+        "architecture": "x86_64",
+        "backend": "cpu",
+        "cache": {
+          "directory": null,
+          "min_compile_seconds": 1.0,
+          "persistent_enabled": false
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "cpu_quota": "200000 100000",
+        "device_id": 0,
+        "device_kind": "cpu",
+        "equinox_version": "0.13.8",
+        "git_commit": "acc636127e72f6935502b931206db1f160f051c2",
+        "git_dirty": true,
+        "host_available_bytes": 6704250880,
+        "host_ram_bytes": 10452459520,
+        "jax_version": "0.7.2",
+        "jaxlib_version": "0.7.2",
+        "logical_cpus": 3,
+        "memory_limit": "8589934592",
+        "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "package_version": "0.1.0.dev0",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "precision": {
+          "matmul": null,
+          "x64": false
+        },
+        "python_version": "3.12.14",
+        "report_dependencies": {
+          "numpy": "2.5.1",
+          "polars": "1.44.2",
+          "psutil": "7.2.2"
+        }
+      },
+      "first_dispatch_seconds_by_chunk": {
+        "1": 0.006401491998985875,
+        "3": 0.02108034699995187
+      },
+      "host_rss_bytes": {
+        "after_execution": 563666944,
+        "after_finalization": 568467456,
+        "after_initialization": 313737216,
+        "before": 147959808,
+        "peak": 568717312
+      },
+      "initialization_seconds": 4.583014361000096,
+      "memory": {
+        "accumulator_bytes": 93,
+        "checkpoint_payload_bytes": 0,
+        "chunk_events_bytes": 46863,
+        "chunk_metrics_bytes": 348,
+        "device_payload_bytes": 443477,
+        "genome_batch_bytes": 192000,
+        "host_payload_bytes": 47211,
+        "host_telemetry_bytes": 0,
+        "largest_known_pairwise_mask_bytes": 16384,
+        "population_state_bytes": 5248,
+        "rng_and_counters_bytes": 20,
+        "snapshot_bytes": 0,
+        "untimed_audit_host_telemetry_bytes": 47211,
+        "world_state_bytes": 768
+      },
+      "plan": {
+        "chunk_steps": 3,
+        "total_steps": 7
+      },
+      "protocol": {
+        "backend": "cpu",
+        "checkpoint_every": null,
+        "checkpoint_final": false,
+        "disable_persistent_cache": true,
+        "metrics_interval": 1,
+        "mode": "core",
+        "profiler": null,
+        "repetitions": 3,
+        "snapshot_every": null,
+        "snapshot_final": false,
+        "warmup_runs": 2
+      },
+      "reference_case": "07-resource-contest",
+      "warmup_seconds": 0.010078174000227591
+    }
+  ],
+  "schema_version": 1
+}

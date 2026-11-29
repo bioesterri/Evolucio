@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from time import perf_counter
 from typing import TYPE_CHECKING, Protocol
 
 from evolucio.config import ExperimentConfig
@@ -111,6 +112,7 @@ def _execute_recorded_simulation(
     observer: RecordedRunObserver | None = None,
     tracking: RecordedRunTracking | None = None,
     telemetry_consumer: Callable[[ChunkTelemetryDTO], None] | None = None,
+    observe_seconds: Callable[[str, float], None] | None = None,
     stop_controller: StopController,
     import_prefix: Callable[[ParquetRunConsumer], None] | None = None,
 ) -> RecordedRunResult:
@@ -186,6 +188,7 @@ def _execute_recorded_simulation(
                 },
             )
         phase = "initialization"
+        initialization_start = perf_counter() if observe_seconds is not None else 0.0
         if restored is None:
             state = initialize_simulation(config, seed=recorder.manifest.seed)
             accumulator = create_empty_metrics_accumulator()
@@ -197,6 +200,11 @@ def _execute_recorded_simulation(
             ):
                 raise ValueError("restored carry does not match the recorded continuation")
             state, accumulator = restored.state, restored.accumulator
+        if observe_seconds is not None:
+            import jax
+
+            jax.block_until_ready((state, accumulator))  # pyright: ignore[reportUnknownMemberType]
+            observe_seconds("initialization", perf_counter() - initialization_start)
         confirmed = int(state.step)
         phase = "persistence"
         if import_prefix is not None:
@@ -224,7 +232,10 @@ def _execute_recorded_simulation(
         parquet_consumer = parquet
 
         def persist(telemetry: ChunkTelemetryDTO) -> None:
+            write_start = perf_counter() if observe_seconds is not None else 0.0
             parquet_consumer(telemetry)
+            if observe_seconds is not None:
+                observe_seconds("parquet_write", perf_counter() - write_start)
             if tracking is not None:
                 tracking.consume(recorder, telemetry)
             if mode is not RunMode.BENCHMARK and telemetry_consumer is not None:
@@ -237,7 +248,15 @@ def _execute_recorded_simulation(
             confirmed = batch.end_step_exclusive
             active_interval = (batch.start_step, batch.end_step_exclusive)
             phase = "persistence"
-            parquet_sink(batch)
+            if observe_seconds is None:
+                parquet_sink(batch)
+            else:
+                from .dto_conversion import host_chunk_batch_to_dto
+
+                conversion_start = perf_counter()
+                telemetry = host_chunk_batch_to_dto(batch)
+                observe_seconds("conversion", perf_counter() - conversion_start)
+                persist(telemetry)
             if mode is not RunMode.BENCHMARK and sink is not None:
                 phase = "unexpected"
                 sink(batch)
@@ -265,6 +284,7 @@ def _execute_recorded_simulation(
                 benchmark_consumer=composed,
                 stop_controller=stop_controller,
                 on_dispatch=dispatch,
+                observe_seconds=observe_seconds,
             )
         else:
             from .capture_runner import run_with_captures
@@ -279,6 +299,7 @@ def _execute_recorded_simulation(
                 captures=captures,
                 stop_controller=stop_controller,
                 on_dispatch=dispatch,
+                observe_seconds=observe_seconds,
             )
         phase = "persistence"
         if outcome.runtime.steps_executed < plan.total_steps:
@@ -306,6 +327,7 @@ def _execute_recorded_simulation(
             return RecordedRunResult(
                 outcome, summarize_run(outcome), recorder.manifest, recorder.run_dir
             )
+        finalization_start = perf_counter() if observe_seconds is not None else 0.0
         if captures is not None:
             captures.writer.finalize()
         parquet_summary = parquet.finalize()
@@ -354,6 +376,8 @@ def _execute_recorded_simulation(
             final_step=summary.final_step,
             before_publish=None if observer is None else publish_completion,
         )
+        if observe_seconds is not None:
+            observe_seconds("finalization", perf_counter() - finalization_start)
     except (Exception, KeyboardInterrupt) as exc:
         if (tracking_preflight and isinstance(exc, Exception)) or stopped:
             raise
@@ -436,6 +460,7 @@ def execute_recorded_simulation(
     observer: RecordedRunObserver | None = None,
     tracking: RecordedRunTracking | None = None,
     telemetry_consumer: Callable[[ChunkTelemetryDTO], None] | None = None,
+    observe_seconds: Callable[[str, float], None] | None = None,
     stop_controller: StopController | None = None,
     import_prefix: Callable[[ParquetRunConsumer], None] | None = None,
 ) -> RecordedRunResult:
@@ -458,6 +483,7 @@ def execute_recorded_simulation(
             observer=observer,
             tracking=tracking,
             telemetry_consumer=telemetry_consumer,
+            observe_seconds=observe_seconds,
             import_prefix=import_prefix,
             stop_controller=stop_controller,
         )
@@ -478,6 +504,7 @@ def run_recorded_simulation(
     observer: RecordedRunObserver | None = None,
     tracking: RecordedRunTracking | None = None,
     telemetry_consumer: Callable[[ChunkTelemetryDTO], None] | None = None,
+    observe_seconds: Callable[[str, float], None] | None = None,
     compiled: CompiledConfig | None = None,
     case_id: str | None = None,
     batch_ordinal: int | None = None,
@@ -544,5 +571,6 @@ def run_recorded_simulation(
         observer=observer,
         tracking=tracking,
         telemetry_consumer=telemetry_consumer,
+        observe_seconds=observe_seconds,
         stop_controller=stop_controller,
     )
