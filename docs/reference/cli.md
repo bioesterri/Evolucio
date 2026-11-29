@@ -32,11 +32,9 @@ semàntica ecològica. La signatura mostrada és la del fitxer, inclòs el seu
 La seed és sempre la del fitxer i continua sent obligatòria. No hi ha overrides
 de paràmetres ecològics.
 
-El flux és configuració validada → `compile_config` → `initialize_simulation`
-(composició dels inicialitzadors canònics de món, població i genomes) → `RunPlan`
-→ `run_simulation` → `DTOChunkConsumer` → resum. No es conserva historial:
-només l'última mètrica i els totals de naixements i morts. No s'atura per extinció.
-Per defecte només s'imprimeix el resum final; `--quiet` elimina aquesta sortida.
+El runtime registra mètriques i esdeveniments per chunk i continua fins a
+l’horitzó planificat encara que s’extingeixi la població. El resum final i
+la ruta del run es mostren a la terminal. `--quiet` suprimeix la sortida habitual.
 
 `--dry-run` valida configuració i opcions, i mostra ruta, hash, seed, passos,
 chunks complets, nombre total de chunks i remainder. No crida `compile_config`,
@@ -48,10 +46,6 @@ es carreguen quan cal: el dry-run no importa JAX ni Equinox ni inicialitza cap b
 | 0 | Èxit, ajuda o versió | Resultats a stdout |
 | 1 | Error inesperat d'execució, amb tipus i causa breu | stderr |
 | 2 | Ús, fitxer, configuració o inicialització invàlids | stderr |
-
-Els errors esperables no mostren traceback. No s'escriu cap resultat persistent,
-manifest, snapshot ni checkpoint, encara que el fitxer contingui intencions de
-persistència: aquest adaptador només valida, inspecciona i executa.
 
 ## Modes tècnics
 
@@ -74,3 +68,21 @@ Una fallada d’inicialització posterior a la creació del run és tècnica (co
 manifest failed; els errors de parseig/configuració previs continuen sent codi 2.
 Consulteu [registres locals](local_run_records.md) per a `artifacts inspect/verify`,
 els hashes, lifecycle i la integració amb batch.
+
+
+Els manifests, les mètriques i els esdeveniments es registren localment amb
+el flux ordinari. Configura snapshots i checkpoints amb les opcions de
+captura de `run --help`. [Captures Zarr](zarr_checkpoints_snapshots.md)
+
+| Tasca | Grup CLI i referència |
+| --- | --- |
+| Verificar un registre | `artifacts verify` i [registres locals](local_run_records.md) |
+| Validar el contingut científic | `data validate` i [validació](persisted_data_validation.md) |
+| Recuperar un run | `recovery inspect`, `recovery resume` i [recuperació](run_recovery.md) |
+| Analitzar i exportar | `analysis` i [població](population_energy_mortality_analysis.md) · [llinatges](lineage_genetic_diversity_analysis.md) |
+| Visualitzar | `visualize` i [món](world_visualization.md) · [animació](temporal_visualization.md) |
+| Congelar, executar i comparar dissenys | `experiment validate-design`, `experiment execute-design`, `analysis compare` i [comparació](experimental_comparison.md) |
+| Estimar o mesurar recursos | `benchmark` i [rendiment](performance_benchmark.md) |
+| Registrar i reconciliar runs | `db`, `experiment`, `mlflow` i [registre](postgresql_registry.md) · [seguiment](mlflow_tracking.md) |
+
+[Guia ràpida amb exemples complets](../quickstart.md)

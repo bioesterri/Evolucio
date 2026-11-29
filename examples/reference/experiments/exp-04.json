@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "design_version": 1,
+  "experiment_id": "51000000-0000-4000-8000-000000000004",
+  "name": "Pertorbació ambiental",
+  "objective": "Quina diferència s’observa després de reduir la regeneració al pas 16?",
+  "hypothesis": {
+    "question": "Quina diferència s’observa després de reduir la regeneració al pas 16?",
+    "factor": "Calendari ambiental",
+    "criteria": "Contrast descriptiu per llavor amb runs completats i validats durant tot l’horitzó."
+  },
+  "baseline_case_id": "environmental_change",
+  "cases": [
+    {
+      "case_id": "environmental_change",
+      "role": "BASELINE",
+      "config_path": "../configs/environmental_change.json"
+    },
+    {
+      "case_id": "constant_environment",
+      "role": "CONTROL",
+      "config_path": "../configs/baseline.json"
+    }
+  ],
+  "seed_set": [
+    61,
+    73,
+    89
+  ],
+  "total_steps": 24,
+  "chunk_steps": 8,
+  "comparison_metrics": {
+    "primary": [
+      "final_population",
+      "births_total"
+    ],
+    "secondary": [
+      "deaths_total",
+      "resource_consumed_total",
+      "genetic_parameter_variance",
+      "maximum_generation",
+      "active_lineage_count",
+      "gross_energy_cost_total"
+    ]
+  },
+  "allowed_config_differences": {
+    "constant_environment": [
+      "world.environment_schedule"
+    ]
+  },
+  "environment_change_step": 16
+}

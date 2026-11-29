@@ -1,0 +1,32 @@
+{
+  "host_rss_at_check": 207998976,
+  "limits": {
+    "max_chunk_steps": null,
+    "max_device_bytes": 67108864,
+    "max_estimated_payload_bytes": null,
+    "max_host_bytes": null,
+    "safety_margin": 0.0
+  },
+  "not_estimated": [
+    "XLA intermediates and allocator reservations",
+    "Python objects, compiled executables and compression workspace",
+    "total peak host and device allocation"
+  ],
+  "payload": {
+    "accumulator_bytes": 93,
+    "checkpoint_payload_bytes": 0,
+    "chunk_events_bytes": 46863,
+    "chunk_metrics_bytes": 348,
+    "device_payload_bytes": 466517,
+    "genome_batch_bytes": 192000,
+    "host_payload_bytes": 47211,
+    "host_telemetry_bytes": 0,
+    "largest_known_pairwise_mask_bytes": 16384,
+    "population_state_bytes": 5248,
+    "rng_and_counters_bytes": 20,
+    "snapshot_bytes": 0,
+    "untimed_audit_host_telemetry_bytes": 47211,
+    "world_state_bytes": 12288
+  },
+  "schema_version": 1
+}
