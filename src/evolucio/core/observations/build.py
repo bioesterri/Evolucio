@@ -16,7 +16,7 @@ from .gather import build_cardinal_ray_positions, gather_map_values
 from .normalize import normalize_positive, normalize_signed_margin
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import CoreConfig
+    from evolucio.core.config import CoreConfig
 
 
 def build_observations(state: SimulationState, config: "CoreConfig") -> Array:

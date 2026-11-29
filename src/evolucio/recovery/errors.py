@@ -1,15 +1,10 @@
 """Typed errors at recovery boundaries."""
 
-
-class RecoveryError(ValueError):
-    """Recovery cannot proceed."""
+from evolucio.host.recovery_errors import HistoryIntegrityError as HistoryIntegrityError
+from evolucio.host.recovery_errors import RecoveryError as RecoveryError
 
 
 class CheckpointNotRecoverableError(RecoveryError):
-    pass
-
-
-class HistoryIntegrityError(RecoveryError):
     pass
 
 

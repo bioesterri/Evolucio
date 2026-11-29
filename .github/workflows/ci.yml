@@ -37,7 +37,12 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pyright
-      - run: uv run lint-imports
+      - name: Check import contracts
+        run: uv run --locked lint-imports
+      - name: Test architecture in fresh Python processes
+        run: uv run --locked pytest tests/architecture -v
+      - name: Smoke test the installed core without infrastructure dependencies
+        run: bash tests/architecture/check_minimal_install.sh
       - name: Check pull request whitespace
         if: github.event_name == 'pull_request'
         run: >-

@@ -3,6 +3,10 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
+from evolucio.host.analysis_policy import DEFAULT_ANALYSIS_POLICY as DEFAULT_ANALYSIS_POLICY
+from evolucio.host.analysis_policy import AnalysisPolicy as AnalysisPolicy
+from evolucio.host.analysis_policy import positive_int as positive_int
+
 ANALYSIS_SCHEMA_VERSION = 1
 ANALYSIS_SCHEMAS = {
     "population_analysis": 1,
@@ -10,11 +14,6 @@ ANALYSIS_SCHEMAS = {
     "mortality_analysis": 1,
     "survival_analysis": 1,
 }
-
-
-def positive_int(value: int, name: str) -> None:
-    if type(value) is not int or value <= 0:
-        raise ValueError(f"{name} must be a positive integer")
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,19 +25,6 @@ class AnalysisWindow:
         positive_int(self.end_step_exclusive, "end_step_exclusive")
         if type(self.start_step) is not int or not 0 <= self.start_step < self.end_step_exclusive:
             raise ValueError("expected 0 <= start_step < end_step_exclusive")
-
-
-@dataclass(frozen=True, slots=True)
-class AnalysisPolicy:
-    window_steps: int = 100
-    cohort_width_steps: int = 100
-    bottleneck_fraction: float = 0.1
-
-    def __post_init__(self) -> None:
-        positive_int(self.window_steps, "window_steps")
-        positive_int(self.cohort_width_steps, "cohort_width_steps")
-        if isinstance(self.bottleneck_fraction, bool) or not 0 < self.bottleneck_fraction < 1:
-            raise ValueError("bottleneck_fraction must be between zero and one")
 
 
 class Quality(StrEnum):
@@ -64,6 +50,3 @@ class Metric:
 
 class AnalysisUnavailableError(ValueError):
     """Required scientific evidence is unavailable."""
-
-
-DEFAULT_ANALYSIS_POLICY = AnalysisPolicy()

@@ -4,10 +4,10 @@ from dataclasses import dataclass
 
 import polars as pl
 
-from evolucio.analysis.summaries import FOUNDERS_PATH
 from evolucio.persistence.loaders.run_data import RunData
 from evolucio.persistence.local.manifest import RunStatus
-from evolucio.persistence.validation.runner import COMPONENTS, evaluate_run
+from evolucio.persistence.parquet.lifecycle import FOUNDERS_PATH
+from evolucio.persistence.validation.evaluate import COMPONENTS, evaluate_run
 from evolucio.persistence.validation.types import CheckStatus, ValidationLevel, ValidationReport
 
 from .types import AnalysisUnavailableError, AnalysisWindow, Coverage, positive_int

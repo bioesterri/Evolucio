@@ -10,7 +10,7 @@ from evolucio.experiments.config_diff import (
     DifferenceCategory,
     compare_configs,
 )
-from evolucio.experiments.design import PairPolicy, ResolvedDesign
+from evolucio.experiments.design_spec import PairPolicy, ResolvedDesign
 from evolucio.persistence.loaders.compatibility import compare_runs
 
 from .selection import SelectionReport

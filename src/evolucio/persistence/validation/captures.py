@@ -3,9 +3,9 @@
 import numpy as np
 import polars as pl
 
-from evolucio.analysis.summaries import FOUNDERS_PATH
 from evolucio.persistence.loaders.run_data import RunData
 from evolucio.persistence.parquet.index import prefix_digest
+from evolucio.persistence.parquet.lifecycle import FOUNDERS_PATH
 from evolucio.persistence.zarr.checkpoint import read_checkpoint_arrays
 from evolucio.persistence.zarr.index import CheckpointRecord, SnapshotRecord
 

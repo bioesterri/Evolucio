@@ -19,7 +19,7 @@ from evolucio.persistence.local.artifacts import artifact_path
 from evolucio.persistence.local.manifest import utc_now
 from evolucio.persistence.local.version_info import code_version_info
 
-from .index import SnapshotRecord, capture_path, indexed_record_for_store
+from .catalog import SnapshotRecord, capture_path, indexed_record_for_store
 from .schemas import (
     SNAPSHOT_POPULATION_FIELDS,
     SNAPSHOT_SCHEMA_NAME,

@@ -15,7 +15,7 @@ from .environment import resolve_environment_control, update_environment_layer
 from .resources import regenerate_resources
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import WorldCoreConfig
+    from evolucio.core.config import WorldCoreConfig
 
 
 def update_world_for_step(world: WorldState, step: Array, config: WorldCoreConfig) -> WorldState:

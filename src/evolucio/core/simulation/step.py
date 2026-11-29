@@ -45,7 +45,7 @@ from evolucio.core.viability import (
 from evolucio.core.world import update_world_for_step
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import CoreConfig
+    from evolucio.core.config import CoreConfig
 
 
 class SimulationStepResult(eqx.Module):

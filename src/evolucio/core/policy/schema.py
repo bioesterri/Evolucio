@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, dataclass
 
 from evolucio.core.codes import ACTION_COUNT, ActionCode
-from evolucio.core.observations import (
+from evolucio.core.observations.schema import (
     OBSERVATION_SCHEMA_NAME,
     OBSERVATION_SCHEMA_VERSION,
     OBSERVATION_SIZE,

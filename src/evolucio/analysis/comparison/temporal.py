@@ -10,7 +10,7 @@ from evolucio.analysis.genetic_diversity import genetic_diversity_series
 from evolucio.analysis.population import population_series
 from evolucio.analysis.types import AnalysisWindow
 from evolucio.analysis.windows import AnalysisRun
-from evolucio.experiments.design import CaseRole, ResolvedDesign
+from evolucio.experiments.design_spec import CaseRole, ResolvedDesign
 
 from .selection import Cell
 from .statistics import descriptive

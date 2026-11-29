@@ -1,6 +1,5 @@
 """Stable host configuration API."""
 
-from importlib import import_module
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -67,7 +66,8 @@ _COMPILE_EXPORTS = frozenset(
 def __getattr__(name: str) -> object:
     """Load the JAX-facing configuration API only when explicitly requested."""
     if name in _COMPILE_EXPORTS:
-        module = import_module(".compile", __name__)
+        from . import compile as module
+
         return getattr(module, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 

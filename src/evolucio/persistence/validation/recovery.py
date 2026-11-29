@@ -1,12 +1,12 @@
 """Check the imported prefix and, when available, its source chain."""
 
+from evolucio.host.recovery_errors import HistoryIntegrityError
 from evolucio.persistence.loaders.errors import DataConsistencyError
 from evolucio.persistence.loaders.run_data import RunData, read_run_metadata
 from evolucio.persistence.local.artifacts import artifact_path
+from evolucio.persistence.parquet.history import prefix_frames
 from evolucio.persistence.parquet.index import prefix_digest
 from evolucio.persistence.zarr.storage import verify_store_tree
-from evolucio.recovery.errors import HistoryIntegrityError
-from evolucio.recovery.history import prefix_frames
 
 
 def check_recovery(run: RunData) -> bool:

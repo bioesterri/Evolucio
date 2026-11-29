@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from enum import StrEnum
 from types import MappingProxyType
 from typing import TYPE_CHECKING
+
+from evolucio.host.run_mode import RunMode as RunMode
 
 from .types import ChunkConsumer, RunPlan, RunRuntimeResult
 
@@ -16,15 +17,6 @@ if TYPE_CHECKING:
     from evolucio.core.state import SimulationState
 
     from .stop_control import StopController
-
-
-class RunMode(StrEnum):
-    """Operational instrumentation, never scientific model configuration."""
-
-    SMOKE = "smoke"
-    DEBUG = "debug"
-    EXPERIMENT = "experiment"
-    BENCHMARK = "benchmark"
 
 
 @dataclass(frozen=True, slots=True)

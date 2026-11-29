@@ -13,7 +13,7 @@ from evolucio.core.dtypes import INDEX_DTYPE, REAL_DTYPE
 from evolucio.core.types import Array
 
 if TYPE_CHECKING:
-    from evolucio.config.compile import WorldCoreConfig
+    from evolucio.core.config import WorldCoreConfig
 
 NO_ACTIVE_PHASE = -1
 BASELINE_REGENERATION_MULTIPLIER = 1.0

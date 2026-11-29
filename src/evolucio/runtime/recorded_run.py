@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Protocol
 from evolucio.config import ExperimentConfig
 from evolucio.config.versions import CONFIG_SCHEMA_VERSION
 from evolucio.host import ChunkTelemetryDTO
+from evolucio.host.run_summary import RunSummary as RunSummary
 from evolucio.host.schema import HOST_DTO_SCHEMA_DIGEST
 from evolucio.persistence.local import (
     DEFAULT_RUNS_ROOT,
@@ -35,18 +36,6 @@ if TYPE_CHECKING:
     from evolucio.persistence.zarr.checkpoint import CheckpointRestore
 
     from .capture_runner import RunCaptures
-
-
-@dataclass(frozen=True, slots=True)
-class RunSummary:
-    steps_executed: int
-    final_step: int
-    alive_count: int
-    births_total: int
-    deaths_total: int
-    active_lineage_count: int
-    final_total_energy: float
-    final_total_resources: float
 
 
 class RecordedRunObserver(Protocol):
@@ -138,8 +127,8 @@ def _execute_recorded_simulation(
         or recorder.manifest.mode != mode
     ):
         raise ValueError("recorder and runtime plan/mode do not match")
-    from evolucio.analysis.summaries import FOUNDERS_PATH
     from evolucio.persistence.parquet import ParquetRunConsumer
+    from evolucio.persistence.parquet.lifecycle import FOUNDERS_PATH
 
     from .analysis_capture import AnalysisCapture
     from .dto_conversion import DTOChunkConsumer

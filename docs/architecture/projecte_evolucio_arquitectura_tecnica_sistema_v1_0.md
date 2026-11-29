@@ -121,28 +121,11 @@ La proposta prioritza una simulació científicament interpretable i computacion
 
 # 3. Arquitectura per capes
 
-**La dependència principal és unidireccional:** interfícies → runtime → nucli. Persistència, anàlisi i visualització són adaptadors laterals invocats pel runtime, no pel nucli.
-
-```mermaid
-flowchart LR
-    UI[CLI i configuració] --> RT[Runtime i orquestració]
-    RT --> CORE[Nucli JAX / Equinox]
-    RT --> PERSIST[Persistència]
-    PERSIST --> ANALYSIS[Anàlisi]
-    PERSIST --> VIS[Visualització]
-    ANALYSIS --> VIS
-```
-
-Figura 1. Capes lògiques i direcció permesa de dependències.
-
-| **Capa** | **Responsabilitat** | **Pot importar** |
-|---|---|---|
-| core | Regles del món, agents, política, accions, evolució, mètriques de pas i motor compilable. | stdlib limitada, JAX i Equinox. |
-| runtime | Inicialització d’un run, chunking, checkpoints, validació host, conversió device-host i ports. | core i contractes de configuració. |
-| persistence | Adaptadors PostgreSQL, Parquet, Zarr i MLflow. | runtime/contracts; no és importat per core. |
-| analysis | Càrrega, agregació, comparació de runs i llinatges. | esquemes persistits, Polars i llibreries estadístiques. |
-| visualization | Mapes del món, sèries temporals i animacions. | snapshots i taules d’anàlisi; no core intern. |
-| cli | Comandes per validar config, executar run, lots, exportar i visualitzar. | runtime i adaptadors seleccionats. |
+La interfície compon el runtime i els adaptadors. El runtime computacional
+depèn del nucli i dels contractes host. La persistència proporciona dades a
+l’anàlisi i la visualització consumeix loaders i resultats analítics. El graf
+de l’arbre implementat i la matriu verificable són a la
+[referència de límits arquitectònics](../reference/architecture_boundaries.md).
 
 > **Límit fort**
 >

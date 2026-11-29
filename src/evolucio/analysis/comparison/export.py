@@ -9,7 +9,7 @@ import numpy as np
 import polars as pl
 
 from evolucio.analysis.types import ANALYSIS_SCHEMAS
-from evolucio.experiments.design import plan_payload
+from evolucio.experiments.design_spec import plan_payload
 from evolucio.persistence.local.artifacts import json_text, sha256_file
 from evolucio.persistence.local.manifest import utc_now
 

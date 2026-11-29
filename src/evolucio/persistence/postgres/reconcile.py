@@ -8,13 +8,13 @@ from uuid import UUID, uuid5
 from evolucio.persistence.local.artifacts import artifact_path
 from evolucio.persistence.local.exclusion import read_exclusion
 from evolucio.persistence.local.manifest import RunManifest, load_run_manifest
+from evolucio.persistence.local.recovery_provenance import read_provenance
 from evolucio.persistence.local.verification import verify_local_run
 from evolucio.persistence.parquet.index import INDEX_PATH as PARQUET_INDEX_PATH
 from evolucio.persistence.parquet.index import load_index as load_parquet_index
 from evolucio.persistence.zarr.index import INDEX_PATH as ZARR_INDEX_PATH
 from evolucio.persistence.zarr.index import load_index as load_zarr_index
 from evolucio.persistence.zarr.schemas import CHECKPOINT_SCHEMA_NAME, SNAPSHOT_SCHEMA_NAME
-from evolucio.recovery.provenance import read_provenance
 
 from .errors import RegistryIntegrityError
 from .models import DatasetIndexModel, StateCaptureModel

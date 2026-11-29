@@ -1,6 +1,7 @@
 """Public simulation-step and compiled-chunk API."""
 
-from .chunk import RunChunkResult, run_chunk, run_chunk_impl
+from typing import TYPE_CHECKING
+
 from .schema import (
     RUN_CHUNK_EARLY_STOP,
     RUN_CHUNK_OUTPUT_POLICY,
@@ -18,12 +19,31 @@ from .schema import (
     simulation_step_schema_digest,
     simulation_step_schema_payload,
 )
-from .step import (
-    CheckedSimulationStepResult,
-    SimulationStepResult,
-    simulation_step,
-    simulation_step_checked,
-)
+
+if TYPE_CHECKING:
+    from .chunk import RunChunkResult, run_chunk, run_chunk_impl
+    from .step import (
+        CheckedSimulationStepResult,
+        SimulationStepResult,
+        simulation_step,
+        simulation_step_checked,
+    )
+
+
+def __getattr__(name: str) -> object:
+    if name in {"RunChunkResult", "run_chunk", "run_chunk_impl"}:
+        from . import chunk as module
+    elif name in {
+        "CheckedSimulationStepResult",
+        "SimulationStepResult",
+        "simulation_step",
+        "simulation_step_checked",
+    }:
+        from . import step as module
+    else:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(module, name)
+
 
 __all__ = [
     "RUN_CHUNK_EARLY_STOP",
