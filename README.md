@@ -8,7 +8,7 @@ El motor JAX executa la dinàmica del món. El runtime del host valida la config
 
 Cal Python 3.12 i [uv](https://docs.astral.sh/uv/). El procediment verificat utilitza Bash, Linux x86-64 i el backend CPU. La instal·lació local mínima és `uv sync --locked --no-default-groups`. JAX, Equinox, Pydantic, PyYAML, Typer, Polars i Zarr són dependències del paquet. L’extra `visualization` afegeix Matplotlib i Pillow, `analysis` proporciona PyArrow per a fluxos que el necessitin, `persistence` inclou les integracions PostgreSQL i MLflow, i `benchmark` afegeix psutil.
 
-Des d’una còpia del repositori:
+Des d’una còpia del repositori, instal·la i executa smoke.
 
 ```bash
 uv sync --locked --no-default-groups --extra visualization --extra benchmark
@@ -25,10 +25,11 @@ Per provar una GPU, cal un backend JAX compatible amb el dispositiu i els driver
 
 Instal·la l’extra `persistence` i configura `EVOLUCIO_DATABASE_URL` i `MLFLOW_TRACKING_URI` quan vulguis registrar un run en serveis. El flux local de la guia ràpida funciona directament des del disc. [Guia d’usuari](docs/user_guide.md) · [Registre PostgreSQL](docs/reference/postgresql_registry.md) · [Seguiment MLflow](docs/reference/mlflow_tracking.md)
 
-Per desenvolupar, executa `uv sync --group dev --extra persistence --extra visualization --extra benchmark` i `uv run --no-sync pytest`. Les proves de serveis requereixen un PostgreSQL de proves dedicat. [Contribució](CONTRIBUTING.md) · [Informe v0.1.0](docs/releases/v0.1.0.md)
+Per desenvolupar, executa `uv sync --group dev --extra persistence --extra visualization --extra benchmark` i `uv run --no-sync pytest`. Les proves de serveis requereixen un PostgreSQL de proves dedicat i `EVOLUCIO_TEST_DATABASE_URL`. La CI comprova els contractes d’importació, la bateria funcional, la cobertura mínima del 90 % i la construcció del paquet. [Contribució](CONTRIBUTING.md) · [Informe v0.1.0](docs/releases/v0.1.0.md)
 
 ## Referències
 
+- [Arquitectura tècnica](docs/architecture/projecte_evolucio_arquitectura_tecnica_sistema_v1_0.md) i [roadmap](docs/roadmap/projecte_evolucio_llista_pr_prototip_v1_0.md)
 - [Configuracions de referència](docs/reference/configuration.md)
 - [CLI](docs/reference/cli.md)
 - [Guia metodològica](docs/scientific_workflow.md)
