@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "scenario_id": "E01",
+      "functional_requirement": "Metabolisme, inacció i mort energètica",
+      "validation_level": "A",
+      "expected_outcome": "Energia 1,5 i 0,5, una mort preacció al tercer pas.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e01_starvation"
+      ]
+    },
+    {
+      "scenario_id": "E02",
+      "functional_requirement": "Alimentació, límit energètic i recurs esgotat",
+      "validation_level": "A",
+      "expected_outcome": "Consum de 1,5, 1 i 0; energies finals 11,5, 11 i 10.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e02_feeding_at_cap_then_empty"
+      ]
+    },
+    {
+      "scenario_id": "E03",
+      "functional_requirement": "Frontera bloquejada i moviment vàlid",
+      "validation_level": "A",
+      "expected_outcome": "Un moviment acceptat amb cost 0,5 i el bloquejat amb cost zero.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e03_blocked_and_valid_movement"
+      ]
+    },
+    {
+      "scenario_id": "E04",
+      "functional_requirement": "Naixement i genealogia",
+      "validation_level": "A",
+      "expected_outcome": "Un fill amb energia 2, edat 0 i un cost parental brut de 5.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_birth_and_mutation[E04-E06]"
+      ]
+    },
+    {
+      "scenario_id": "E05",
+      "functional_requirement": "Atomicitat en cinc bloquejos reproductius",
+      "validation_level": "A",
+      "expected_outcome": "Zero naixements, cost reproductiu i identificadors assignats.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e05_reproduction_is_atomic[energy]",
+        "tests/e2e/test_motor.py::test_e05_reproduction_is_atomic[age]",
+        "tests/e2e/test_motor.py::test_e05_reproduction_is_atomic[suicidal]",
+        "tests/e2e/test_motor.py::test_e05_reproduction_is_atomic[capacity]",
+        "tests/e2e/test_motor.py::test_e05_reproduction_is_atomic[position]"
+      ]
+    },
+    {
+      "scenario_id": "E06",
+      "functional_requirement": "Herència amb mutació desactivada",
+      "validation_level": "A",
+      "expected_outcome": "Genomes iguals, identitats diferents i estat vital propi del fill.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_birth_and_mutation[E04-E06]"
+      ]
+    },
+    {
+      "scenario_id": "E07",
+      "functional_requirement": "Mutació efectiva i selecció sense canvi",
+      "validation_level": "A",
+      "expected_outcome": "Els recomptes i les magnituds concorden amb les diferències reals dels paràmetres.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_birth_and_mutation[E07-effective]",
+        "tests/e2e/test_motor.py::test_birth_and_mutation[E07-selected-only]"
+      ]
+    },
+    {
+      "scenario_id": "E08",
+      "functional_requirement": "Mort per edat i exclusió de decisions posteriors",
+      "validation_level": "A",
+      "expected_outcome": "Una mort a l'edat 5 i zero alimentacions des d'aquest pas.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e08_age_death"
+      ]
+    },
+    {
+      "scenario_id": "E09",
+      "functional_requirement": "Balanços, genealogia i neutralitat dels chunks",
+      "validation_level": "A",
+      "expected_outcome": "Poblacions 3, 3 i 2; energies 12,5, 10 i 7,5; recursos 0, 11 i 19,25.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e09_population_energy_and_resources",
+        "tests/e2e/test_motor.py::test_e09_chunk_partition_with_nontrivial_events"
+      ]
+    },
+    {
+      "scenario_id": "E10",
+      "functional_requirement": "Repetibilitat amb la mateixa llavor",
+      "validation_level": "A",
+      "expected_outcome": "Igualtat exacta per dades discretes i toleràncies PR-29 per flotants.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e10_independent_production_initializations",
+        "tests/integration/test_determinism.py::test_independent_same_seed_runs_and_compiled_chunk_are_equivalent"
+      ]
+    },
+    {
+      "scenario_id": "E11",
+      "functional_requirement": "Competència per recurs i conflictes espacials",
+      "validation_level": "A",
+      "expected_outcome": "Repartiment proporcional d’1 i 0,5; un guanyador per destinació.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e11_contested_resources_movement_and_birth"
+      ]
+    },
+    {
+      "scenario_id": "E12",
+      "functional_requirement": "Pertorbació ambiental i snapshots",
+      "validation_level": "A",
+      "expected_outcome": "Estrès 0, 0,75 i 0; recursos totals 0, 6 i 16,5.",
+      "test_reference": [
+        "tests/e2e/test_motor.py::test_e12_environment_before_during_and_after_phase"
+      ]
+    },
+    {
+      "scenario_id": "E13",
+      "functional_requirement": "Extinció registrada com a resultat ecològic",
+      "validation_level": "B",
+      "expected_outcome": "Dues morts, zero llinatges actius i execució COMPLETED al pas 10.",
+      "test_reference": [
+        "tests/integration/test_recorded_run_zarr.py::test_extinction_snapshot_compact_checkpoint_full"
+      ]
+    },
+    {
+      "scenario_id": "E14",
+      "functional_requirement": "Recuperació, procedència i equivalència científica",
+      "validation_level": "B",
+      "expected_outcome": "Interrupció a 40 i restauració fins a 100 amb estat JAX i artefactes equivalents.",
+      "test_reference": [
+        "tests/integration/test_checkpoint_recovery.py::test_complete_trajectory"
+      ]
+    },
+    {
+      "scenario_id": "E15",
+      "functional_requirement": "Persistència, validació, anàlisi i visualització",
+      "validation_level": "B",
+      "expected_outcome": "Dades coherents amb el motor; els fluxos mostrejats desconeguts romanen absents.",
+      "test_reference": [
+        "tests/integration/test_recorded_run_zarr.py::test_extinction_snapshot_compact_checkpoint_full",
+        "tests/integration/test_checkpoint_recovery.py::test_complete_trajectory",
+        "tests/integration/test_scientific_analysis.py::test_real_analysis_export_and_chunk_neutrality",
+        "tests/integration/test_scientific_analysis.py::test_sampled_extinction_and_accumulator",
+        "tests/integration/test_world_visualization.py::test_exports_preserve_all_run_bytes",
+        "tests/integration/test_temporal_visualization.py::test_visual_exports_leave_source_unchanged"
+      ]
+    },
+    {
+      "scenario_id": "E16",
+      "functional_requirement": "Experiment aparellat i traçable",
+      "validation_level": "C",
+      "expected_outcome": "Sis runs únics, tres parelles per contrast i hashes d'origen a l'exportació.",
+      "test_reference": [
+        "tests/integration/test_experimental_comparison.py::test_e16_two_cases_three_shared_seeds"
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@ def source(tmp_path: Path) -> Path:
     return run_dir
 
 
+@pytest.mark.functional_e2e
 def test_exports_preserve_all_run_bytes(source: Path) -> None:
     def hashes() -> dict[Path, str]:
         return {path: sha256_file(path) for path in source.rglob("*") if path.is_file()}

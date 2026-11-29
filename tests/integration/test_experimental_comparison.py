@@ -1,5 +1,6 @@
 """Exercise planned execution and paired analysis on persisted real runs."""
 
+import json
 import re
 from collections.abc import Iterable
 from pathlib import Path
@@ -20,6 +21,7 @@ from evolucio.cli.main import app
 from evolucio.experiments.design import (
     ExperimentDesign,
     PairPolicy,
+    execute_design,
     load_design,
     resolve_design,
 )
@@ -43,6 +45,61 @@ def clean_provenance(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr("evolucio.persistence.local.version_info.code_version_info", version)
     monkeypatch.setattr("evolucio.recovery.assessment.code_version_info", version)
+
+
+@pytest.mark.functional_e2e
+def test_e16_two_cases_three_shared_seeds(tmp_path: Path, clean_provenance: None) -> None:
+    full = load_design(EXAMPLE)
+    design = ExperimentDesign.model_validate(
+        {
+            **full.model_dump(),
+            "cases": full.cases[:2],
+            "allowed_config_differences": {
+                "no_mutation": full.allowed_config_differences["no_mutation"],
+            },
+        }
+    )
+    resolved = resolve_design(design)
+    assert not any(resolved.blocking_errors.values())
+    assert {difference.parameter_path for difference in resolved.differences["no_mutation"]} == {
+        "evolution.weight_mutation_rate",
+        "evolution.bias_mutation_rate",
+    }
+    root = tmp_path / "experiment"
+    execution = execute_design(resolved, root)
+    expected_cells = {(case, seed) for case in ("baseline", "no_mutation") for seed in (11, 22, 33)}
+    assert execution.requested_run_count == execution.completed_run_count == 6
+    assert {(run.case_id, run.seed) for run in execution.runs} == expected_cells
+    assert len({run.run_id for run in execution.runs}) == 6
+
+    result = compare_experiment(design, run_provider=LocalRunProvider(root, planned_execution=True))
+    assert result.experiment_id == str(design.experiment_id)
+    assert result.interpretation == "PLANNED"
+    assert set(result.run_selection_report.selected) == expected_cells
+    (comparison,) = result.comparability_reports
+    assert comparison.comparison_eligible and comparison.paired_seeds == (11, 22, 33)
+    pairs = result.tables["paired_differences"].filter(pl.col("metric_name") == "final_population")
+    assert pairs.collect().sort("seed")["seed"].to_list() == [11, 22, 33]
+    summary = result.paired_difference_summaries.filter(pl.col("metric_name") == "final_population")
+    assert summary.collect()["n_pairs"].to_list() == [3]
+    selected = result.run_selection_report.selected
+    for row in pairs.collect().iter_rows(named=True):
+        seed = row["seed"]
+        left = selected["baseline", seed].run
+        right = selected["no_mutation", seed].run
+        assert row["baseline_run_id"] == left.manifest.run_id
+        assert row["variant_run_id"] == right.manifest.run_id
+        assert row["absolute_difference"] == (
+            right.scan_metrics().collect().sort("step")["alive_count"][-1]
+            - left.scan_metrics().collect().sort("step")["alive_count"][-1]
+        )
+    exported = export_comparison(result, tmp_path / "comparison")
+    manifest = json.loads((exported / "manifest.json").read_text())
+    assert manifest["experiment_id"] == str(design.experiment_id)
+    assert {source["run_id"]: source["manifest_sha256"] for source in manifest["sources"]} == {
+        selected_run.run.manifest.run_id: sha256_file(selected_run.run.path / "manifest.json")
+        for selected_run in selected.values()
+    }
 
 
 def test_planned_comparison_end_to_end(tmp_path: Path, clean_provenance: None) -> None:

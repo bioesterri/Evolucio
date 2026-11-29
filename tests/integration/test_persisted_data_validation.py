@@ -153,6 +153,7 @@ def test_cli_json_is_machine_readable(persisted: Path) -> None:
         ("checkpoint", "capture_verification"),
     ],
 )
+@pytest.mark.functional_e2e
 def test_integrity_detects_corruption(copied_run: Path, damage: str, code: str) -> None:
     run = open_run(copied_run)
     assert run.parquet is not None

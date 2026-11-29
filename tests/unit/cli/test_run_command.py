@@ -16,6 +16,7 @@ def summary(text):
     }
 
 
+@pytest.mark.functional_e2e
 def test_invalid_does_not_run(config_path, monkeypatch, capsys):
     runtime = Mock()
     initialize = Mock()

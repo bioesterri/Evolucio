@@ -54,6 +54,7 @@ def test_population_alignment_and_other_denominator(source: Path) -> None:
     figure.clear()
 
 
+@pytest.mark.functional_e2e
 def test_visual_exports_leave_source_unchanged(source: Path, tmp_path: Path) -> None:
     def hashes() -> dict[Path, str]:
         return {file: sha256_file(file) for file in source.rglob("*") if file.is_file()}
