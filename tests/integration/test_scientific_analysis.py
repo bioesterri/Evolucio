@@ -51,6 +51,7 @@ from tests.regression.helpers import FLOAT32_ATOL, FLOAT32_RTOL
 from tests.zarr_helpers import checkpoint_host_config, checkpoint_scenario
 
 
+@pytest.mark.functional_e2e
 def test_real_analysis_export_and_chunk_neutrality(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -268,6 +269,7 @@ def test_real_analysis_export_and_chunk_neutrality(
     assert json.loads(cli.output)["run_id"] == loaded.manifest.run_id
 
 
+@pytest.mark.functional_e2e
 def test_sampled_extinction_and_accumulator(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

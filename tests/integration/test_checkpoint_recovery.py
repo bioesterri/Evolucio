@@ -22,6 +22,7 @@ from evolucio.persistence.local.version_info import CodeVersionInfo
 from evolucio.persistence.parquet.reader import scan_dataset
 from evolucio.persistence.validation.runner import validate_run
 from evolucio.persistence.validation.types import CheckStatus, ValidationLevel
+from evolucio.persistence.zarr import CheckpointCompatibilityError, load_checkpoint
 from evolucio.persistence.zarr.index import load_index
 from evolucio.persistence.zarr.schemas import ZarrCapturePolicy
 from evolucio.recovery.assessment import inspect_run
@@ -37,6 +38,7 @@ from tests.regression.helpers import assert_pytree_equivalent
 from tests.zarr_helpers import checkpoint_host_config, checkpoint_scenario
 
 
+@pytest.mark.functional_e2e
 def test_complete_trajectory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     import polars as pl
 
@@ -93,6 +95,13 @@ def test_complete_trajectory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     provenance = read_provenance(result.run_dir, result.manifest)
     assert provenance and provenance.root_run_id == interrupted.manifest.run_id
     assert provenance.inherited_steps == 40
+    assert expected.manifest.total_steps == interrupted.manifest.total_steps == 100
+    assert result.manifest.initial_step + result.manifest.total_steps == 100
+    assert (
+        expected.manifest.config_hash
+        == interrupted.manifest.config_hash
+        == result.manifest.config_hash
+    )
     for run in (expected, interrupted, result):
         validation = validate_run(
             run.run_dir, validation_level=ValidationLevel.SCIENTIFIC, allow_partial=True
@@ -186,7 +195,10 @@ def test_complete_trajectory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
         if path.is_file()
     }
     latest = load_index(interrupted.run_dir).checkpoints[-1]
-    (interrupted.run_dir / latest.relative_path / "zarr.json").write_text("{}")
+    checkpoint_path = interrupted.run_dir / latest.relative_path
+    with pytest.raises(CheckpointCompatibilityError, match="CompileSignature mismatch"):
+        load_checkpoint(checkpoint_path=checkpoint_path, expected_compile_signature="0" * 64)
+    (checkpoint_path / "zarr.json").write_text("{}")
     report = inspect_run(interrupted.run_dir)
     assert report.latest_recoverable_checkpoint_step == 20
     assert any("checkpoint 40" in error for error in report.integrity_errors)

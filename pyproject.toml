@@ -85,6 +85,10 @@ venv = ".venv"
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra --strict-config --strict-markers"
+markers = [
+    "functional_e2e: required local functional scenarios without external services",
+    "external_services: integration requiring the ephemeral PostgreSQL test database",
+]
 
 [tool.coverage.run]
 source = ["evolucio"]

@@ -54,6 +54,18 @@ jobs:
         if: github.event_name == 'push'
         run: git diff --check "${{ github.event.before }}" "${{ github.sha }}" --
 
+  functional-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v9.0.0
+      - run: uv sync --locked --group dev --extra visualization
+      - run: uv run --locked pytest -m "functional_e2e and not external_services"
+
   test-build:
     needs: postgres-integration
     runs-on: ubuntu-latest
@@ -71,8 +83,7 @@ jobs:
       - run: uv run coverage erase
       - run: >-
           uv run coverage run --parallel-mode -m pytest
-          --ignore=tests/integration/postgres
-          --ignore-glob='tests/integration/test_mlflow_*.py'
+          -m "not external_services"
       - uses: actions/download-artifact@v4
         with:
           name: postgres-coverage
@@ -122,7 +133,7 @@ jobs:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v9.0.0
       - run: uv sync --locked --group dev --extra persistence
-      - run: uv run coverage run --data-file=.coverage.postgres -m pytest tests/integration/postgres tests/integration/test_mlflow_*.py
+      - run: uv run coverage run --data-file=.coverage.postgres -m pytest -m external_services
       - run: uv run alembic current
       - uses: actions/upload-artifact@v4
         with:

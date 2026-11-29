@@ -3,6 +3,7 @@
 import equinox as eqx
 import jax
 import jax.numpy as jnp
+import pytest
 
 from evolucio.core.diagnostics import (
     check_final_state_invariants,
@@ -54,9 +55,11 @@ def test_simulation_step_eager_equals_jit_and_invariants_hold() -> None:
     assert bool(initial.ok) and bool(final.ok) and bool(transition.ok)
 
 
+@pytest.mark.functional_e2e
 def test_independent_same_seed_runs_and_compiled_chunk_are_equivalent() -> None:
     state_a, config_a, _ = canonical_case()
     state_b, config_b, _ = canonical_case()
+    assert_pytree_equivalent(state_a, state_b)
     accumulator_a = create_empty_metrics_accumulator()
     accumulator_b = create_empty_metrics_accumulator()
     eager = run_chunk_impl(

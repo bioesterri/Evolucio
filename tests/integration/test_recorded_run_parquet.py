@@ -35,6 +35,7 @@ def test_real_run_queries_and_tampering(tmp_path):
     assert result.exit_code != 0
 
 
+@pytest.mark.functional_e2e
 def test_runtime_failure_preserves_two_chunks(tmp_path):
     config = load_config(write_cases(tmp_path)[0].config_path)
     from evolucio.persistence.parquet.writer import ParquetRunConsumer

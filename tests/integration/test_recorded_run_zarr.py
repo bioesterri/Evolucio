@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import equinox as eqx
 import jax
+import numpy as np
 import polars as pl
 import pytest
 from polars.testing import assert_frame_equal
@@ -12,15 +13,17 @@ from typer.testing import CliRunner
 
 from evolucio.analysis.summaries import AGENTS_PATH, LINEAGES_PATH
 from evolucio.cli.main import app
-from evolucio.config import load_config
-from evolucio.persistence.local import load_run_manifest, verify_local_run
+from evolucio.config import freeze_config, load_config
+from evolucio.persistence.loaders.run_data import open_run
+from evolucio.persistence.local import RunStatus, load_run_manifest, verify_local_run
+from evolucio.persistence.validation.types import ValidationLevel
 from evolucio.persistence.zarr import load_checkpoint, load_snapshot
 from evolucio.persistence.zarr.index import latest_checkpoint, load_index
 from evolucio.persistence.zarr.schemas import ZarrCapturePolicy
 from evolucio.runtime import RunMode, RunPlan
 from evolucio.runtime.recorded_run import run_recorded_simulation
 from tests.experiment_helpers import write_cases
-from tests.regression.helpers import assert_pytree_equivalent
+from tests.regression.helpers import FLOAT32_ATOL, FLOAT32_RTOL, assert_pytree_equivalent
 
 
 def test_recorded_captures_coexist_with_parquet_and_new_run_continuation(tmp_path):
@@ -185,24 +188,61 @@ def test_cli_dry_run_and_read_only_commands(tmp_path, monkeypatch):
     assert CliRunner().invoke(app, ["artifacts", "verify", str(run.run_dir)]).exit_code != 0
 
 
+@pytest.mark.functional_e2e
 def test_extinction_snapshot_compact_checkpoint_full(tmp_path):
     config = load_config(write_cases(tmp_path)[0].config_path)
+    config = config.model_copy(
+        update={
+            "energy": config.energy.model_copy(update={"reproduction_threshold": 40.0}),
+            "evolution": config.evolution.model_copy(update={"max_age": 2}),
+        }
+    )
     run = run_recorded_simulation(
         config=config,
         plan=RunPlan(10, 7),
         capture_policy=ZarrCapturePolicy(
-            checkpoint_on_completion=True, snapshot_on_completion=True
+            checkpoint_on_completion=True,
+            snapshot_on_completion=True,
+            snapshot_interval=2,
         ),
         output_root=tmp_path / "runs",
     )
+    data = open_run(run.run_dir, validation_level=ValidationLevel.SCIENTIFIC)
+    assert data.manifest.status is RunStatus.COMPLETED
+    assert data.manifest.final_step == data.manifest.steps_executed == 10
+    assert data.config == config
+    assert data.manifest.config_hash == freeze_config(config).config_hash
+    assert len(data.list_highlighted_genomes()) == 2
+    assert pl.read_parquet(run.run_dir / AGENTS_PATH).height == 2
+    assert pl.read_parquet(run.run_dir / LINEAGES_PATH).height == 2
     index = load_index(run.run_dir)
-    state = load_checkpoint(checkpoint_path=run.run_dir / index.checkpoints[0].relative_path).state
-    snapshot = load_snapshot(run.run_dir / index.snapshots[0].relative_path)
-    assert not state.population.alive.any()
-    assert state.population.alive.shape == (8,)
-    assert state.genomes.layer1.weight.shape == (8, 16, 15)
+    restored = load_checkpoint(checkpoint_path=run.run_dir / index.checkpoints[0].relative_path)
+    assert_pytree_equivalent(restored.state, run.result.runtime.state)
+    assert_pytree_equivalent(restored.accumulator, run.result.runtime.accumulator)
+    start = load_snapshot(run.run_dir / index.snapshots[0].relative_path)
+    snapshot = load_snapshot(run.run_dir / index.snapshots[-1].relative_path)
+    assert (start.state_step, snapshot.state_step) == (2, 10)
+    assert not restored.state.population.alive.any()
+    assert restored.state.population.alive.shape == (8,)
+    assert restored.state.genomes.layer1.weight.shape == (8, 16, 15)
     assert snapshot.population.position.shape == (0, 2)
     assert snapshot.world.occupancy.shape == (4, 4)
+    metrics = data.scan_metrics().collect().sort("step")
+    assert metrics["step"].to_list() == list(range(10))
+    assert metrics["alive_count"].to_list() == [2] + [0] * 9
+    assert metrics["active_lineage_count"].to_list() == [2] + [0] * 9
+    assert metrics["birth_count"].sum() == 0
+    assert sorted(data.scan_deaths().collect()["agent_id"].to_list()) == [0, 1]
+    inactive = metrics.filter(pl.col("step") >= 1)
+    for column in ("feeding_success_count", "movement_success_count", "reproduction_success_count"):
+        assert inactive[column].sum() == 0
+    capacity = config.world.resource_capacity
+    rate = config.world.regeneration_rate
+    expected = capacity - (capacity - start.world.resources) * (1 - rate) ** 8
+    assert np.any(expected > start.world.resources)
+    np.testing.assert_allclose(
+        snapshot.world.resources, expected, atol=FLOAT32_ATOL, rtol=FLOAT32_RTOL
+    )
 
 
 @pytest.fixture(scope="module", autouse=True)
