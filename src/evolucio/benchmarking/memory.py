@@ -165,6 +165,23 @@ class MemoryBudget:
             ),
             ("chunk steps", chunk_steps, self.max_chunk_steps),
         ):
-            required = value if label == "chunk steps" else ceil(value / (1 - self.safety_margin))
-            if limit is not None and required > limit:
-                raise ValueError(f"Memory budget exceeded for {label}: {required} > {limit}")
+            self._check_limit(label, value, limit, reserve=label != "chunk steps")
+
+    def check_executable(self, estimated_bytes: int, *, cpu: bool, host_rss: int) -> None:
+        self._check_limit("compiled device bytes", estimated_bytes, self.max_device_bytes)
+        if cpu:
+            self._check_limit(
+                "compiled host bytes", host_rss + estimated_bytes, self.max_host_bytes
+            )
+
+    def _check_limit(
+        self,
+        label: str,
+        value: int,
+        limit: int | None,
+        *,
+        reserve: bool = True,
+    ) -> None:
+        required = ceil(value / (1 - self.safety_margin)) if reserve else value
+        if limit is not None and required > limit:
+            raise ValueError(f"Memory budget exceeded for {label}: {required} > {limit}")

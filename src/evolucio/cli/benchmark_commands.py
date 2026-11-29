@@ -82,21 +82,35 @@ def benchmark_run(
 def benchmark_estimate(
     config: Path,
     mode: Literal["core", "runtime", "recorded"] = "core",
+    backend: Literal["cpu", "auto", "gpu"] = "cpu",
     steps: Positive = None,
     chunk_steps: Positive = None,
+    snapshot_every: Positive = None,
+    checkpoint_every: Positive = None,
     snapshot_final: bool = False,
     checkpoint_final: bool = False,
+    max_host_bytes: Positive = None,
+    max_device_bytes: Positive = None,
     max_estimated_payload_bytes: Positive = None,
+    max_chunk_steps: Positive = None,
+    safety_margin: Annotated[float, typer.Option(min=0, max=1)] = 0.0,
 ) -> None:
     """Show signatures and logical sizes without compilation or execution."""
     benchmark_run(
         config,
         mode=mode,
+        backend=backend,
         steps=steps,
         chunk_steps=chunk_steps,
+        snapshot_every=snapshot_every,
+        checkpoint_every=checkpoint_every,
         snapshot_final=snapshot_final,
         checkpoint_final=checkpoint_final,
+        max_host_bytes=max_host_bytes,
+        max_device_bytes=max_device_bytes,
         max_estimated_payload_bytes=max_estimated_payload_bytes,
+        max_chunk_steps=max_chunk_steps,
+        safety_margin=safety_margin,
         dry_run=True,
     )
 
@@ -110,6 +124,11 @@ def benchmark_profile(
     steps: Positive = None,
     chunk_steps: Positive = None,
     max_device_bytes: Positive = None,
+    snapshot_every: Positive = None,
+    checkpoint_every: Positive = None,
+    snapshot_final: bool = False,
+    checkpoint_final: bool = False,
+    metrics_interval: Annotated[int, typer.Option(min=1)] = 1,
     output_root: Path = Path("benchmarks"),
 ) -> None:
     """Profile a separate warmed repetition."""
@@ -120,7 +139,17 @@ def benchmark_profile(
 
     model = load_config(config)
     plan = RunPlan(steps or model.runtime.steps, chunk_steps or model.runtime.chunk_size)
-    protocol = Protocol(Mode(mode), repetitions=1, backend=backend, profiler=instrument)
+    protocol = Protocol(
+        Mode(mode),
+        repetitions=1,
+        backend=backend,
+        profiler=instrument,
+        snapshot_every=snapshot_every,
+        checkpoint_every=checkpoint_every,
+        snapshot_final=snapshot_final,
+        checkpoint_final=checkpoint_final,
+        metrics_interval=metrics_interval,
+    )
     typer.echo(
         run(model, plan, protocol, MemoryBudget(max_device_bytes=max_device_bytes), output_root)
     )
@@ -149,7 +178,7 @@ def benchmark_suite(
     repetitions: Annotated[int, typer.Option(min=1)] = 5,
     warmup_runs: Annotated[int, typer.Option(min=1)] = 2,
     output_root: Path = Path("benchmarks"),
-    max_device_bytes: Annotated[int, typer.Option(min=1)] = 64 * 1024**2,
+    max_device_bytes: Annotated[int, typer.Option(min=1)] = 192 * 1024**2,
     disable_persistent_cache: bool = False,
 ) -> None:
     """Run validated scenario files in fresh CPU processes after budget checks."""

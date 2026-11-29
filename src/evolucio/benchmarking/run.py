@@ -230,7 +230,9 @@ def run(
     start = perf_counter()
     try:
         with jax.default_device(device), rss:  # pyright: ignore[reportOptionalContextManager, reportArgumentType]
-            phases, rows = _measure(config, plan, protocol, path, rss)
+            phases, rows = _measure(
+                config, plan, protocol, path, rss, budget, device.platform == "cpu"
+            )
             rss.mark("after_execution")
             pl.DataFrame(rows).write_parquet(path / "measurements.parquet")
             observed_device = device_memory(device)
@@ -290,6 +292,8 @@ def _measure(
     protocol: Protocol,
     path: Path,
     rss: HostMemory,
+    budget: MemoryBudget,
+    cpu: bool,
 ) -> tuple[dict[str, object], list[dict[str, str | int | float | None]]]:
     setup_start = perf_counter()
     prepared = compile_config(config)
@@ -317,6 +321,15 @@ def _measure(
                 stats = executable.compiled.memory_analysis()  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
             except NotImplementedError:
                 stats = None
+            if stats is not None:
+                budget.check_executable(
+                    stats.argument_size_in_bytes
+                    + stats.output_size_in_bytes
+                    + stats.temp_size_in_bytes
+                    - stats.alias_size_in_bytes,
+                    cpu=cpu,
+                    host_rss=rss.process.memory_info().rss,
+                )
             executable_memory[str(length)] = (
                 None
                 if stats is None

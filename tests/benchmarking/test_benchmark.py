@@ -22,6 +22,7 @@ from evolucio.config.compile import compile_config
 from evolucio.core.metrics import create_empty_metrics_accumulator
 from evolucio.core.simulation import run_chunk
 from evolucio.persistence.loaders.run_data import open_run
+from evolucio.persistence.zarr.checkpoint import load_checkpoint
 from evolucio.runtime.initialization import initialize_simulation
 from evolucio.runtime.runner import run_simulation
 from evolucio.runtime.types import RunPlan
@@ -172,6 +173,11 @@ def test_serialized_bundle_and_equivalence(
     assert stored.manifest.final_step == 3
     assert sum(artifact_sizes(recorded_dir).values()) == record["total_artifact_bytes"]
     assert len(stored.list_checkpoints()) == len(stored.list_snapshots()) == 1
+    restored = load_checkpoint(
+        checkpoint_path=recorded_dir / stored.list_checkpoints()[0].relative_path
+    )
+    assert_pytree_equivalent(restored.state, observed[0][2].state)
+    assert_pytree_equivalent(restored.accumulator, observed[0][2].accumulator)
     assert record["transfer_seconds"] is not None
     assert record["persistence_seconds"] > 0 and record["finalization_seconds"] > 0
     for path in (prof_path, record_path):
@@ -237,3 +243,59 @@ def test_comparison_regression_and_environment(tmp_path: Path) -> None:
     (paths[1] / "environment.json").write_text('{"backend":"gpu"}', encoding="utf-8")
     with pytest.raises(ValueError, match="Incompatible environments"):
         compare(*paths, 10)
+
+
+def test_cli_run_profile_and_suite(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    cli = CliRunner()
+    execute = Mock(return_value=tmp_path / "example")
+    dispatch = Mock()
+    monkeypatch.setattr("evolucio.benchmarking.run.run", execute)
+    monkeypatch.setattr("evolucio.cli.benchmark_commands.subprocess.run", dispatch)
+    for args in (
+        ["run", "--mode", "runtime"],
+        ["profile", "--mode", "recorded", "--instrument", "jax", "--checkpoint-final"],
+    ):
+        command, *options = args
+        result = cli.invoke(app, ["benchmark", command, str(SMALL), *options])
+        assert result.exit_code == 0, result.exception
+        assert result.output.strip() == str(tmp_path / "example")
+    assert execute.call_args_list[0].args[2].mode is Mode.RUNTIME
+    assert execute.call_args_list[1].args[2].profiler == "jax"
+    assert execute.call_args_list[1].args[2].capture_policy.checkpoint_on_completion
+
+    result = cli.invoke(app, ["benchmark", "suite", "--disable-persistent-cache"])
+    assert result.exit_code == 0, result.exception
+    assert "05-scalability BLOCKED" in result.output
+    assert dispatch.call_count == 5
+    assert all("--disable-persistent-cache" in call.args[0] for call in dispatch.call_args_list)
+    blocked = cli.invoke(app, ["benchmark", "suite", "--max-device-bytes", "1"])
+    assert blocked.exit_code == 2
+    missing = cli.invoke(app, ["benchmark", "suite", "--scenarios", str(tmp_path)])
+    assert isinstance(missing.exception, ValueError)
+
+
+def test_failed_bundle_keeps_diagnostics(
+    config: ExperimentConfig,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        "evolucio.benchmarking.run._measure", Mock(side_effect=OSError("synthetic failure"))
+    )
+    with pytest.raises(OSError, match="synthetic failure"):
+        run(config, RunPlan(3, 2), Protocol(Mode.CORE), MemoryBudget(), tmp_path)
+    (path,) = tmp_path.iterdir()
+    manifest = json.loads((path / "manifest.json").read_text())
+    assert manifest["status"] == "failed"
+    assert manifest["error_type"] == "OSError"
+    with pytest.raises(ValueError, match="incomplete benchmark"):
+        compare(path, path, 10)
+
+
+def test_compiler_memory_budget_checks_before_core_output() -> None:
+    budget = MemoryBudget(max_device_bytes=1000, max_host_bytes=2000, safety_margin=0.1)
+    budget.check_executable(900, cpu=True, host_rss=900)
+    with pytest.raises(ValueError, match="compiled device bytes"):
+        budget.check_executable(901, cpu=False, host_rss=0)
+    with pytest.raises(ValueError, match="compiled host bytes"):
+        budget.check_executable(900, cpu=True, host_rss=901)
