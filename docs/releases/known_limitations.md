@@ -8,7 +8,7 @@
 
 ## Errors i resultats de diagnòstic
 
-Les estimacions lògiques no inclouen tots els temporals XLA, l’assignador ni la compressió. Una configuració gran pot superar el preflight i trobar un pressupost insuficient quan compila o s’executa. El PR-50 en quantifica exemples. Les incidències obertes que afectin criteris obligatoris figuren a la matriu de publicació. [Benchmark](../reference/performance_benchmark.md) · [Matriu v0.1.0](v0.1.0.md)
+Les estimacions lògiques no inclouen tots els temporals XLA, l’assignador ni la compressió. Una configuració gran pot superar el preflight i trobar un pressupost insuficient quan compila o s’executa. El PR-50 en quantifica exemples. L’absència de `model_version` independent als artefactes i a la validació de compatibilitat bloqueja el tancament del criteri d’arquitectura. La versió del paquet i el commit queden registrats. [Benchmark](../reference/performance_benchmark.md) · [Matriu v0.1.0](v0.1.0.md)
 
 ## Pendents i abast de la verificació
 
