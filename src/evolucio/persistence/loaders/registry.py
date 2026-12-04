@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import cast
 
 from evolucio.config.versions import CONFIG_SCHEMA_VERSION
+from evolucio.persistence.local.schema import RUN_MANIFEST_SCHEMA_NAME, RUN_MANIFEST_SCHEMA_VERSION
 
 from .errors import DataSchemaError, UnsupportedSchemaVersionError
 
@@ -57,6 +58,7 @@ _VERSIONS: dict[str, tuple[Version, ...]] = {
     **dict.fromkeys(("config.observations", "config.policy", "config.genome"), (1,)),
     "local_run_manifest_v1": (1,),
     "local_run_manifest_v2": (2,),
+    RUN_MANIFEST_SCHEMA_NAME: (RUN_MANIFEST_SCHEMA_VERSION,),
     PARQUET: (1, 2),
     **dict.fromkeys(("metrics", "births", "deaths", "genealogy"), (1,)),
     ZARR: (1, 2),

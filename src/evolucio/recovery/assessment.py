@@ -12,6 +12,7 @@ from evolucio.config.compile import build_compile_signature, compile_signature_d
 from evolucio.config.errors import ConfigError
 from evolucio.config.versions import CONFIG_SCHEMA_VERSION
 from evolucio.host.schema import HOST_DTO_SCHEMA_DIGEST
+from evolucio.model_version import MODEL_VERSION, model_version_issue
 from evolucio.persistence.local.artifacts import artifact_path, sha256_file
 from evolucio.persistence.local.manifest import RunManifest, RunStatus, load_run_manifest
 from evolucio.persistence.local.ownership import WriterStatus, run_ownership
@@ -104,6 +105,8 @@ def inspect_owned(run_dir: Path, ownership: WriterStatus) -> RecoveryAssessment:
                 incompatibilities.append("original trajectory provenance is unknown")
         except (OSError, ValueError) as exc:
             incompatibilities.append(str(exc))
+    if issue := model_version_issue(manifest.model_version, MODEL_VERSION):
+        incompatibilities.append(issue)
     code = code_version_info()
     env = environment_info(backend=jax.default_backend())
     if code.git_commit is None or code.git_dirty is not False or code != manifest.code_version:

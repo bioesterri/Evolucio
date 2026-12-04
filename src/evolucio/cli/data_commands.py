@@ -59,6 +59,9 @@ def inspect(
         {
             "run_id": run.manifest.run_id,
             "status": run.manifest.status.value,
+            "model_version": run.manifest.model_version
+            if output is OutputFormat.JSON
+            else run.manifest.model_version or "unknown",
             "schemas": [asdict(item) for item in run.schemas],
             "snapshots": [record.state_step for record in run.list_snapshots()],
             "checkpoints": [record.state_step for record in run.list_checkpoints()],

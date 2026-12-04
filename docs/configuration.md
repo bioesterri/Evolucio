@@ -6,7 +6,7 @@ L'esquema **3.0** conté els blocs `world`, `population`, `policy`, `observation
 
 ## Versions i immutabilitat
 
-`schema_version` versiona aquest contracte i és independent de la versió del paquet i de la futura `model_version`. `observations.schema_version` i `action_schema_version` evolucionen independentment. Un canvi incompatible incrementa la versió major; un camp compatible o una semàntica ampliada incrementa la menor. Tot canvi exigeix proves i actualitzar el JSON Schema. Mai no es reinterpreta retroactivament una versió publicada ni es migra silenciosament.
+`schema_version` versiona aquest contracte i és independent de la versió del paquet i de `model_version`. `observations.schema_version` i `action_schema_version` evolucionen independentment. Un canvi incompatible incrementa la versió major; un camp compatible o una semàntica ampliada incrementa la menor. Tot canvi exigeix proves i actualitzar el JSON Schema. Mai no es reinterpreta retroactivament una versió publicada ni es migra silenciosament.
 
 Els models Pydantic són estrictes, rebutgen camps desconeguts i queden immutables. No hi ha variables d'entorn, herència ni fallbacks. `freeze_config` inclou defaults i nuls en JSON UTF-8 compacte amb claus ordenades; `config_hash` és el SHA-256 hexadecimal d'aquests bytes canònics.
 

@@ -6,6 +6,7 @@ from datetime import datetime
 
 import pytest
 
+from evolucio.model_version import MODEL_VERSION
 from evolucio.persistence.local import (
     ManifestValidationError,
     load_run_manifest,
@@ -16,6 +17,9 @@ from evolucio.persistence.local import (
 def test_roundtrip_and_utc(recorder):
     manifest = recorder.manifest
     assert load_run_manifest(recorder.run_dir / "manifest.json") == manifest
+    assert manifest.model_version == MODEL_VERSION
+    payload = json.loads((recorder.run_dir / "manifest.json").read_bytes())
+    assert payload["model_version"] == MODEL_VERSION
     assert manifest.created_at_utc.endswith("Z")
     assert datetime.fromisoformat(manifest.created_at_utc).utcoffset().total_seconds() == 0
     assert isinstance(manifest.artifacts, tuple)
@@ -26,6 +30,10 @@ def test_roundtrip_and_utc(recorder):
     "field,value",
     [
         ("manifest_schema_version", 999),
+        ("model_version", None),
+        ("model_version", "unknown"),
+        ("model_version", " 1.0.0"),
+        ("model_version", 1),
         ("manifest_schema_version", True),
         ("manifest_schema_name", "future"),
         ("run_id", "../escape"),
@@ -50,6 +58,24 @@ def test_invalid_manifest_fields(recorder, field, value):
     path.write_text(json.dumps(payload))
     with pytest.raises(ManifestValidationError):
         load_run_manifest(path)
+
+
+@pytest.mark.parametrize("version", [1, 2, 3])
+def test_version_field_by_manifest_generation(recorder, version):
+    path = recorder.run_dir / "manifest.json"
+    payload = json.loads(path.read_bytes())
+    payload.update(
+        manifest_schema_version=version, manifest_schema_name=f"local_run_manifest_v{version}"
+    )
+    del payload["model_version"]
+    path.write_text(json.dumps(payload))
+    if version == 3:
+        with pytest.raises(ManifestValidationError, match="model_version"):
+            load_run_manifest(path)
+    else:
+        manifest = load_run_manifest(path)
+        assert manifest.model_version is None
+        assert "model_version" not in manifest_to_payload(manifest)
 
 
 @pytest.mark.parametrize(

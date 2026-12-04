@@ -9,7 +9,7 @@ fulles NumPy dels genomes en ordre de l’esquema neuronal.
 
 | Format | Versió persistida | Loader |
 | --- | --- | --- |
-| Manifest local | `local_run_manifest_v1` (1), `local_run_manifest_v2` (2) | `load_run_manifest` |
+| Manifest local | `local_run_manifest_v1` (1), `local_run_manifest_v2` (2), `local_run_manifest_v3` (3) | `load_run_manifest` |
 | Configuració congelada | `3.0` | `load_config` |
 | Resum final | Llegat, sense camp propi de versió | Contracte del manifest, `open_run` |
 | Índex `run_telemetry_parquet_v1` | 1 i 2 | `parquet.index.load_index` |
@@ -65,6 +65,19 @@ com a directoris germans. Una font absent deixa la verificació externa
 pendent i la recuperació continua identificada com una trajectòria relacionada.
 
 ## Compatibilitat
+
+El manifest v3 exigeix `model_version` des de la creació del run. El valor inicial
+`1.0.0` identifica les regles científiques actuals. Quan canviï la semàntica del model,
+cal assignar-li una versió nova a `evolucio.model_version.MODEL_VERSION`. La versió del
+paquet, el commit, els esquemes, els paràmetres i la signatura de compilació mantenen
+els seus identificadors propis.
+
+`data inspect` mostra la versió. En un manifest v1 o v2, la versió consta com a
+`unknown` en text i `null` en JSON. La lectura preserva els bytes originals.
+`open_run(path, expected_model_version="1.0.0")` exigeix una coincidència exacta i
+explica la discrepància o la manca de versió. El mateix argument està disponible
+a `open_registered_run`. Per consultar un arxiu de qualsevol versió es pot ometre
+aquest argument. La represa d'una trajectòria exigeix la versió del motor en ús.
 
 `open_run` avalua la lectura dels formats. `compare_runs` avalua la
 comparabilitat de la telemetria mostrejada amb els digests, les versions

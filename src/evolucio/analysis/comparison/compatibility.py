@@ -78,6 +78,8 @@ def compare_compatibility(
             "metrics_interval",
             "no_shared_sampled_steps",
         }
+        if a.model_version is None or b.model_version is None:
+            differences.add("model_version unknown")
         if a.code_version != b.code_version or a.code_version.git_commit is None:
             differences.add("source provenance")
         elif a.code_version.git_dirty is not False:

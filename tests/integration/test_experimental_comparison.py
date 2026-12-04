@@ -25,6 +25,10 @@ from evolucio.experiments.design import (
     load_design,
     resolve_design,
 )
+from evolucio.model_version import MODEL_VERSION
+from evolucio.persistence.loaders.compatibility import compare_runs
+from evolucio.persistence.loaders.errors import RunDataCompatibilityError
+from evolucio.persistence.loaders.run_data import open_run
 from evolucio.persistence.local.artifacts import sha256_file
 from evolucio.persistence.local.manifest import RunStatus, load_run_manifest
 from evolucio.persistence.local.version_info import CodeVersionInfo
@@ -87,6 +91,8 @@ def test_e16_two_cases_three_shared_seeds(tmp_path: Path, clean_provenance: None
         seed = row["seed"]
         left = selected["baseline", seed].run
         right = selected["no_mutation", seed].run
+        assert left.manifest.model_version == right.manifest.model_version == MODEL_VERSION
+        assert compare_runs(left, right).analysis_compatible is True
         assert row["baseline_run_id"] == left.manifest.run_id
         assert row["variant_run_id"] == right.manifest.run_id
         assert row["absolute_difference"] == (
@@ -326,8 +332,8 @@ def test_planned_comparison_end_to_end(tmp_path: Path, clean_provenance: None) -
             assert restored_delta == pytest.approx(delta, abs=bound, rel=0)
 
 
-def test_sampled_energy_and_extinct_population(tmp_path: Path, clean_provenance: None) -> None:
-    from evolucio.analysis.comparison.temporal import AlignmentPolicy
+@pytest.fixture
+def sampled_design(tmp_path: Path, clean_provenance: None) -> ExperimentDesign:
     from evolucio.config import load_config
     from evolucio.persistence.parquet.schemas import ParquetPersistencePolicy
 
@@ -362,6 +368,15 @@ def test_sampled_energy_and_extinct_population(tmp_path: Path, clean_provenance:
             plan=RunPlan(design.total_steps, chunk),
             parquet_policy=ParquetPersistencePolicy(metrics_interval=interval),
         )
+    return design
+
+
+def test_sampled_energy_and_extinct_population(
+    tmp_path: Path, sampled_design: ExperimentDesign
+) -> None:
+    from evolucio.analysis.comparison.temporal import AlignmentPolicy
+
+    design = sampled_design
     result = compare_experiment(design, run_provider=LocalRunProvider(tmp_path))
     (report,) = result.comparability_reports
     assert report.comparison_eligible and report.paired_seeds == (11,)
@@ -396,6 +411,55 @@ def test_sampled_energy_and_extinct_population(tmp_path: Path, clean_provenance:
     ).collect()
     assert energy["step"].unique().sort().to_list() == [0, 2, 4]
     assert energy["n_available_runs"].to_list() == [1] * 6
+
+
+def test_experiment_requires_matching_model_versions(
+    tmp_path: Path, sampled_design: ExperimentDesign
+) -> None:
+    design = sampled_design
+    result = compare_experiment(design, run_provider=LocalRunProvider(tmp_path))
+    (report,) = result.comparability_reports
+    assert report.comparison_eligible
+    runs = result.run_selection_report.selected
+    window = AnalysisWindow(0, design.total_steps)
+    baseline = runs[("baseline", 11)].run
+    variant = runs[("no_mutation", 11)].run
+    reopened = open_run(baseline.path, expected_model_version=MODEL_VERSION)
+    assert reopened.manifest == baseline.manifest
+    assert variant.manifest.model_version == MODEL_VERSION
+    path = variant.path / "manifest.json"
+    payload = json.loads(path.read_bytes())
+    payload["model_version"] = "2.0.0"
+    path.write_text(json.dumps(payload))
+    mismatch = f"model_version mismatch: 2.0.0 vs {MODEL_VERSION}"
+    with pytest.raises(RunDataCompatibilityError, match=re.escape(mismatch)):
+        open_run(variant.path, expected_model_version=MODEL_VERSION)
+    incompatible = compare_runs(baseline, open_run(variant.path))
+    assert incompatible.analysis_compatible is False
+    assert any("model_version mismatch" in msg for msg in incompatible.incompatibilities)
+
+    for policy in PairPolicy:
+        blocked = compare_experiment(
+            design, run_provider=LocalRunProvider(tmp_path), comparison_policy=policy
+        )
+        (reason,) = blocked.comparability_reports
+        assert not reason.comparison_eligible and not reason.paired_seeds
+        assert any("model_version mismatch" in msg for msg in reason.schema_differences)
+        differences = blocked.tables["paired_differences"].collect()
+        assert differences["absolute_difference"].null_count() == differences.height
+        with pytest.raises(ValueError, match="model_version mismatch"):
+            compare_time_series(blocked.run_selection_report.selected, "population_after", window)
+
+    payload.update(manifest_schema_name="local_run_manifest_v2", manifest_schema_version=2)
+    del payload["model_version"]
+    path.write_text(json.dumps(payload))
+    (legacy,) = compare_experiment(
+        design,
+        run_provider=LocalRunProvider(tmp_path),
+        comparison_policy=PairPolicy.AVAILABLE_PAIRS,
+    ).comparability_reports
+    assert not legacy.comparison_eligible and not legacy.paired_seeds
+    assert any("model_version unknown" in msg for msg in legacy.schema_differences)
 
 
 @pytest.mark.parametrize(

@@ -10,6 +10,7 @@ import polars as pl
 from evolucio.config import ExperimentConfig
 from evolucio.config.errors import ConfigError
 from evolucio.host import SimulationSnapshotDTO
+from evolucio.model_version import model_version_issue
 from evolucio.persistence.genomes import (
     INDEX_PATH as GENOME_PATH,
 )
@@ -273,6 +274,7 @@ def open_run(
     run_dir: Path,
     *,
     validation_level: ValidationLevel = ValidationLevel.METADATA,
+    expected_model_version: str | None = None,
     allow_partial: bool = False,
 ) -> RunData:
     from evolucio.persistence.validation.evaluate import evaluate_run
@@ -286,6 +288,10 @@ def open_run(
         raise DataSchemaError(str(error)) from error
     if data is None or not report.validation_passed:
         raise RunDataCompatibilityError("; ".join(issue.message for issue in report.issues))
+    if expected_model_version is not None:
+        issue = model_version_issue(data.manifest.model_version, expected_model_version)
+        if issue:
+            raise RunDataCompatibilityError(issue)
     return data
 
 
@@ -295,6 +301,7 @@ def open_registered_run(
     storage_root: Path,
     *,
     validation_level: ValidationLevel = ValidationLevel.METADATA,
+    expected_model_version: str | None = None,
 ) -> RunData:
     record = registry.get_run(run_id)
     if record is None:
@@ -302,6 +309,7 @@ def open_registered_run(
     return open_run(
         registered_run_path(run_id, record.local_run_path, storage_root),
         validation_level=validation_level,
+        expected_model_version=expected_model_version,
     )
 
 

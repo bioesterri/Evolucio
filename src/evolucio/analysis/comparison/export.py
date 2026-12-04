@@ -83,6 +83,11 @@ def render_report(result: ExperimentComparisonResult) -> str:
                 for item in result.comparability_reports
             ),
             *(
+                f"- {item.variant_case_id} · {difference}"
+                for item in result.comparability_reports
+                for difference in item.schema_differences
+            ),
+            *(
                 f"- {item.variant_case_id} · {change.parameter_path} · "
                 f"{change.baseline_value} → {change.variant_value} ({change.difference_category})"
                 for item in result.comparability_reports

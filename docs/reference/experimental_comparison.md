@@ -59,6 +59,11 @@ es documenten i es comproven a part. Les diferències en mostreig verificat
 poden limitar mètriques concretes sense invalidar les mètriques exactes
 reconstruïdes a partir dels esdeveniments complets.
 
+Cada parell ha de compartir una `model_version` coneguda. Una discrepància exclou el
+parell i l’informe mostra les dues versions. Una versió desconeguda també exclou el
+parell, fins i tot amb `AVAILABLE_PAIRS`. Es poden consultar les observacions de
+cada run per separat.
+
 La comparabilitat comprova els schemas persistits, el commit i l'entorn
 d'execució, i verifica la signatura de compilació de cada configuració. La
 signatura inclou els contractes d'observació, política, mutació i RNG. Si es

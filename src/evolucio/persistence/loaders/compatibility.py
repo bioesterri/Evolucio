@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from evolucio.model_version import MODEL_VERSION, model_version_issue
 from evolucio.persistence.loaders.run_data import RunData, open_run
 
 
@@ -18,10 +19,11 @@ class CompatibilityReport:
 
 def check_read_compatibility(run_dir: Path) -> CompatibilityReport:
     try:
-        open_run(run_dir)
+        run = open_run(run_dir)
     except (OSError, ValueError) as exc:
         return CompatibilityReport(False, None, None, (str(exc),), (), ())
-    return CompatibilityReport(True, None, None, (), (), ())
+    issue = model_version_issue(run.manifest.model_version, MODEL_VERSION)
+    return CompatibilityReport(True, None, None, (), (), (issue,) if issue else ())
 
 
 def compare_runs(left: RunData, right: RunData) -> CompatibilityReport:
@@ -29,7 +31,10 @@ def compare_runs(left: RunData, right: RunData) -> CompatibilityReport:
     differences: list[str] = []
     incompatible: list[str] = []
     warnings: list[str] = []
-    unknown = False
+    model_issue = model_version_issue(left.manifest.model_version, right.manifest.model_version)
+    unknown = left.manifest.model_version is None or right.manifest.model_version is None
+    if model_issue:
+        (warnings if unknown else incompatible).append(model_issue)
     for label, a, b in (
         (
             "simulation_step",
