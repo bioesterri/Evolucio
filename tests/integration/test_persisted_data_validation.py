@@ -1,6 +1,7 @@
 """Use real persisted runs to check that byte integrity and semantics are independent."""
 
 import json
+import tarfile
 from dataclasses import replace
 from pathlib import Path
 from zipfile import ZipFile
@@ -12,12 +13,17 @@ from typer.testing import CliRunner
 from evolucio.analysis.summaries import AGENTS_PATH, LINEAGES_PATH
 from evolucio.analysis.summary import analyze_run
 from evolucio.cli.main import app
+from evolucio.model_version import MODEL_VERSION
 from evolucio.persistence.loaders.compatibility import (
     check_read_compatibility,
     check_restore_compatibility,
     compare_runs,
 )
-from evolucio.persistence.loaders.errors import DataSchemaError, UnsupportedSchemaVersionError
+from evolucio.persistence.loaders.errors import (
+    DataSchemaError,
+    RunDataCompatibilityError,
+    UnsupportedSchemaVersionError,
+)
 from evolucio.persistence.loaders.run_data import open_run
 from evolucio.persistence.local.artifacts import json_text, sha256_file
 from evolucio.persistence.local.ownership import run_ownership
@@ -113,6 +119,28 @@ def test_readability_and_analysis_compatibility_are_separate(persisted: Path) ->
     assert result.readable
     assert result.analysis_compatible is False
     assert result.restore_compatible is None
+
+
+def test_archived_release_baseline_has_unknown_model_version(tmp_path: Path) -> None:
+    archive = Path(__file__).resolve().parents[2] / "docs/releases/artifacts/baseline.tar.gz"
+    with tarfile.open(archive, "r:gz") as source:
+        source.extractall(tmp_path, filter="data")
+    (path,) = (tmp_path / "baseline").iterdir()
+    manifest = path / "manifest.json"
+    original = manifest.read_bytes()
+    assert "model_version" not in json.loads(original)
+    run = open_run(path, validation_level=ValidationLevel.SCIENTIFIC)
+    assert run.manifest.model_version is None
+    assert run.scan_metrics().collect().height == 48
+    comparison = compare_runs(run, run)
+    assert comparison.analysis_compatible is None
+    assert any("model_version unknown" in warning for warning in comparison.warnings)
+    with pytest.raises(RunDataCompatibilityError, match="model_version unknown"):
+        open_run(path, expected_model_version=MODEL_VERSION)
+    result = CliRunner().invoke(app, ["data", "inspect", str(path), "--format", "json"])
+    assert result.exit_code == 0
+    assert json.loads(result.stdout)["model_version"] is None
+    assert manifest.read_bytes() == original
 
 
 def test_checkpoint_restore_is_explicit(persisted: Path) -> None:

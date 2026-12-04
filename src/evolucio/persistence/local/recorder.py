@@ -10,6 +10,7 @@ from evolucio.config.versions import CONFIG_SCHEMA_VERSION
 from evolucio.host.run_mode import RunMode
 from evolucio.host.run_plan import RunPlan
 from evolucio.host.schema import HOST_DTO_SCHEMA_DIGEST
+from evolucio.model_version import MODEL_VERSION
 
 from . import version_info
 from .artifacts import (
@@ -233,6 +234,7 @@ def create_local_run(
         initial_step=initial_step,
         final_step=None,
         steps_executed=0,
+        model_version=MODEL_VERSION,
         code_version=version_info.code_version_info(),
         environment=version_info.environment_info(backend=backend),
         compile_signature=compile_signature,

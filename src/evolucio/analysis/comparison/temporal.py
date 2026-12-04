@@ -11,6 +11,7 @@ from evolucio.analysis.population import population_series
 from evolucio.analysis.types import AnalysisWindow
 from evolucio.analysis.windows import AnalysisRun
 from evolucio.experiments.design_spec import CaseRole, ResolvedDesign
+from evolucio.model_version import model_version_issue
 
 from .selection import Cell
 from .statistics import descriptive
@@ -29,6 +30,11 @@ def aligned_series(
 ) -> pl.LazyFrame:
     if not cases:
         raise ValueError("at least one verified run is required")
+    versions = iter(run.run.manifest.model_version for run in cases.values())
+    first_version = next(versions)
+    for version in versions:
+        if issue := model_version_issue(first_version, version):
+            raise ValueError(issue)
     frames: list[pl.LazyFrame] = []
     for (case_id, seed), run in cases.items():
         run.bounds(window)

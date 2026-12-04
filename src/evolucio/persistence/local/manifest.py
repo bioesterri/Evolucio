@@ -3,6 +3,7 @@
 # pyright: reportUnnecessaryIsInstance=false
 
 import json
+import re
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from enum import StrEnum
@@ -123,6 +124,7 @@ class RunManifest:
     stop: RunStopRecord | None = None
     case_id: str | None = None
     batch_ordinal: int | None = None
+    model_version: str | None = None
 
     def __post_init__(self) -> None:
         if type(self.manifest_schema_version) is not int or (
@@ -130,11 +132,19 @@ class RunManifest:
             self.manifest_schema_version,
         ) not in (
             ("local_run_manifest_v1", 1),
+            ("local_run_manifest_v2", 2),
             (RUN_MANIFEST_SCHEMA_NAME, RUN_MANIFEST_SCHEMA_VERSION),
         ):
             raise ValueError("unsupported local run manifest schema")
         if self.manifest_schema_version == 1 and self.status is RunStatus.STOPPED:
             raise ValueError("stopped requires manifest version 2")
+        if self.manifest_schema_version >= 3:
+            if self.model_version is None or not re.fullmatch(
+                r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", self.model_version
+            ):
+                raise ValueError("model_version must be a numeric major.minor.patch identifier")
+        elif self.model_version is not None:
+            raise ValueError("model_version requires manifest version 3")
         validate_run_id(self.run_id)
         if not isinstance(self.status, RunStatus) or not isinstance(self.mode, RunMode):
             raise ValueError("invalid run status or mode")
@@ -203,7 +213,10 @@ class RunManifest:
 
 
 def manifest_to_payload(manifest: RunManifest) -> dict[str, object]:
-    return cast(dict[str, object], asdict(manifest))
+    payload = cast(dict[str, object], asdict(manifest))
+    if manifest.manifest_schema_version < 3:
+        del payload["model_version"]
+    return payload
 
 
 def _unique_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:

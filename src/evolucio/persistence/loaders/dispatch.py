@@ -10,7 +10,7 @@ from evolucio.config import load_config
 from evolucio.config.versions import CONFIG_SCHEMA_VERSION
 from evolucio.persistence.genomes import read_genome_index
 from evolucio.persistence.local.manifest import load_run_manifest
-from evolucio.persistence.local.schema import RUN_MANIFEST_SCHEMA_NAME
+from evolucio.persistence.local.schema import RUN_MANIFEST_SCHEMA_NAME, RUN_MANIFEST_SCHEMA_VERSION
 from evolucio.persistence.parquet.index import load_index as load_parquet
 from evolucio.persistence.parquet.reader import scan_dataset
 from evolucio.persistence.zarr.index import load_index as load_zarr
@@ -31,7 +31,8 @@ def _scan(path: Path, *, name: str) -> pl.LazyFrame:
 # adds physical verification and cross-artifact checks independently.
 _PARSERS: dict[tuple[str, Version], Parser] = {
     ("local_run_manifest_v1", 1): load_run_manifest,
-    (RUN_MANIFEST_SCHEMA_NAME, 2): load_run_manifest,
+    ("local_run_manifest_v2", 2): load_run_manifest,
+    (RUN_MANIFEST_SCHEMA_NAME, RUN_MANIFEST_SCHEMA_VERSION): load_run_manifest,
     (CONFIG, CONFIG_SCHEMA_VERSION): load_config,
     (PARQUET, 1): load_parquet,
     (PARQUET, 2): load_parquet,

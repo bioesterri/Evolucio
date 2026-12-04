@@ -194,6 +194,10 @@ def test_complete_trajectory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
         for path in interrupted.run_dir.rglob("*")
         if path.is_file()
     }
+    with monkeypatch.context() as changed_model:
+        changed_model.setattr("evolucio.recovery.assessment.MODEL_VERSION", "2.0.0")
+        with pytest.raises(CheckpointNotRecoverableError, match="model_version mismatch"):
+            resume(interrupted.run_dir, dry_run=True)
     latest = load_index(interrupted.run_dir).checkpoints[-1]
     checkpoint_path = interrupted.run_dir / latest.relative_path
     with pytest.raises(CheckpointCompatibilityError, match="CompileSignature mismatch"):
