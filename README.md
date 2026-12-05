@@ -6,6 +6,8 @@ El motor JAX executa la dinàmica del món. El runtime del host valida la config
 
 ## Instal·lació i primer run
 
+Per iniciar la simulació de 48 passos amb un doble clic des de Windows, segueix la [guia del llançador en català](docs/windows.md).
+
 Cal Python 3.12 i [uv](https://docs.astral.sh/uv/). El procediment verificat utilitza Bash, Linux x86-64 i el backend CPU. La instal·lació local mínima és `uv sync --locked --no-default-groups`. JAX, Equinox, Pydantic, PyYAML, Typer, Polars i Zarr són dependències del paquet. L’extra `visualization` afegeix Matplotlib i Pillow, `analysis` proporciona PyArrow per a fluxos que el necessitin, `persistence` inclou les integracions PostgreSQL i MLflow, i `benchmark` afegeix psutil.
 
 Des d’una còpia del repositori, instal·la i executa smoke.
